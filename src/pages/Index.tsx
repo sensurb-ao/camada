@@ -4,6 +4,8 @@ import { SystemPulseBar } from "@/components/dashboard/SystemPulseBar";
 import { OperationalStatus } from "@/components/dashboard/OperationalStatus";
 import { OperationalMap } from "@/components/dashboard/OperationalMap";
 import { IncidentsPanel } from "@/components/dashboard/IncidentsPanel";
+import { SensorMap } from "@/components/dashboard/SensorMap";
+import { SensorStatusPanel } from "@/components/dashboard/SensorStatusPanel";
 
 const Index = () => {
   return (
@@ -16,12 +18,20 @@ const Index = () => {
             {/* Nível 1 — Situação Operacional */}
             <OperationalStatus />
 
-            {/* Mapa + Incidentes */}
+            {/* Mapa Operacional + Incidentes */}
             <div className="grid grid-cols-1 xl:grid-cols-3 gap-4">
               <div className="xl:col-span-2">
                 <OperationalMap />
               </div>
               <IncidentsPanel />
+            </div>
+
+            {/* Mapa de Sensores + Status */}
+            <div className="grid grid-cols-1 xl:grid-cols-3 gap-4">
+              <div className="xl:col-span-2">
+                <SensorMap />
+              </div>
+              <SensorStatusPanel />
             </div>
           </main>
         </div>
