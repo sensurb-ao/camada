@@ -1,11 +1,11 @@
 import { SidebarProvider } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/AppSidebar";
 import { SystemPulseBar } from "@/components/dashboard/SystemPulseBar";
-import { OperationalStatus } from "@/components/dashboard/OperationalStatus";
-import { OperationalMap } from "@/components/dashboard/OperationalMap";
-import { IncidentsPanel } from "@/components/dashboard/IncidentsPanel";
-import { SensorMap } from "@/components/dashboard/SensorMap";
-import { SensorStatusPanel } from "@/components/dashboard/SensorStatusPanel";
+import { StatusGauges } from "@/components/dashboard/StatusGauges";
+import { ContainerMap } from "@/components/dashboard/ContainerMap";
+import { CollectionPriorities } from "@/components/dashboard/CollectionPriorities";
+import { WasteAnalytics } from "@/components/dashboard/WasteAnalytics";
+import { AlertsFeed } from "@/components/dashboard/AlertsFeed";
 
 const Index = () => {
   return (
@@ -15,23 +15,23 @@ const Index = () => {
         <div className="flex-1 flex flex-col min-w-0">
           <SystemPulseBar />
           <main className="flex-1 overflow-y-auto p-4 lg:p-6 space-y-4">
-            {/* Nível 1 — Situação Operacional */}
-            <OperationalStatus />
+            {/* Camada 1 — Status Geral com Gauges */}
+            <StatusGauges />
 
-            {/* Mapa Operacional + Incidentes */}
+            {/* Camada 2 — Mapa + Alertas */}
             <div className="grid grid-cols-1 xl:grid-cols-3 gap-4">
               <div className="xl:col-span-2">
-                <OperationalMap />
+                <ContainerMap />
               </div>
-              <IncidentsPanel />
+              <AlertsFeed />
             </div>
 
-            {/* Mapa de Sensores + Status */}
+            {/* Camada 3 — Prioridades + Análise */}
             <div className="grid grid-cols-1 xl:grid-cols-3 gap-4">
               <div className="xl:col-span-2">
-                <SensorMap />
+                <CollectionPriorities />
               </div>
-              <SensorStatusPanel />
+              <WasteAnalytics />
             </div>
           </main>
         </div>
