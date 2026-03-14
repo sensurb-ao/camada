@@ -1,0 +1,87 @@
+import {
+  LayoutDashboard,
+  Route,
+  Truck,
+  Users,
+  PackageCheck,
+  MapPin,
+  AlertTriangle,
+  FileBarChart,
+  Settings,
+  Recycle,
+} from "lucide-react";
+import { NavLink } from "@/components/NavLink";
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarHeader,
+  useSidebar,
+} from "@/components/ui/sidebar";
+
+const navItems = [
+  { title: "Dashboard", url: "/", icon: LayoutDashboard },
+  { title: "Rotas", url: "/rotas", icon: Route },
+  { title: "Camiões", url: "/camioes", icon: Truck },
+  { title: "Equipas", url: "/equipas", icon: Users },
+  { title: "Recolhas", url: "/recolhas", icon: PackageCheck },
+  { title: "Zonas", url: "/zonas", icon: MapPin },
+  { title: "Incidentes", url: "/incidentes", icon: AlertTriangle },
+  { title: "Relatórios", url: "/relatorios", icon: FileBarChart },
+  { title: "Configurações", url: "/configuracoes", icon: Settings },
+];
+
+export function AppSidebar() {
+  const { state } = useSidebar();
+  const collapsed = state === "collapsed";
+
+  return (
+    <Sidebar collapsible="icon">
+      <SidebarHeader className="px-4 py-5 border-b border-sidebar-border">
+        <div className="flex items-center gap-2.5">
+          <div className="flex h-8 w-8 items-center justify-center rounded-md bg-success">
+            <Recycle className="h-4.5 w-4.5 text-success-foreground" />
+          </div>
+          {!collapsed && (
+            <div>
+              <span className="text-sm font-semibold text-sidebar-primary tracking-tight">
+                Sensurb
+              </span>
+              <span className="block text-[10px] text-sidebar-muted leading-none mt-0.5">
+                Gestão de Resíduos
+              </span>
+            </div>
+          )}
+        </div>
+      </SidebarHeader>
+
+      <SidebarContent className="pt-2">
+        <SidebarGroup>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {navItems.map((item) => (
+                <SidebarMenuItem key={item.title}>
+                  <SidebarMenuButton asChild>
+                    <NavLink
+                      to={item.url}
+                      end={item.url === "/"}
+                      className="flex items-center gap-2.5 px-3 py-2 rounded-md text-sm text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground transition-colors"
+                      activeClassName="bg-sidebar-accent text-sidebar-accent-foreground font-medium"
+                    >
+                      <item.icon className="h-4 w-4 shrink-0" />
+                      {!collapsed && <span>{item.title}</span>}
+                    </NavLink>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              ))}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+      </SidebarContent>
+    </Sidebar>
+  );
+}
