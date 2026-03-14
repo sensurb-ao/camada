@@ -53,14 +53,14 @@ export function AnalyticsPanel() {
           <h4 className="text-[11px] font-medium text-muted-foreground uppercase tracking-wider mb-3">
             Eficiência Semanal (%)
           </h4>
-          <div className="flex items-end gap-2 h-24">
+          <div className="flex items-end gap-2 h-28">
             {weeklyData.map((d) => (
-              <div key={d.day} className="flex-1 flex flex-col items-center gap-1">
+              <div key={d.day} className="flex-1 flex flex-col items-center gap-1 h-full">
                 <span className="text-[10px] font-medium text-foreground">{d.value}</span>
-                <div className="w-full rounded-t bg-muted overflow-hidden" style={{ height: "100%" }}>
+                <div className="w-full flex-1 flex flex-col justify-end">
                   <div
                     className="w-full bg-info/70 rounded-t transition-all"
-                    style={{ height: `${(d.value / maxWeekly) * 100}%`, marginTop: "auto" }}
+                    style={{ height: `${(d.value / maxWeekly) * 100}%` }}
                   />
                 </div>
                 <span className="text-[10px] text-muted-foreground">{d.day}</span>
