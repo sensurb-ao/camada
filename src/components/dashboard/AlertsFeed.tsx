@@ -33,7 +33,7 @@ export function AlertsFeed() {
         </span>
       </div>
 
-      <div className="divide-y divide-border max-h-[300px] overflow-y-auto">
+      <div className="divide-y divide-border max-h-[250px] sm:max-h-[300px] overflow-y-auto">
         {alerts.map((alert) => {
           const cfg = alertConfig[alert.type];
           const Icon = cfg.icon;
