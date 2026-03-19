@@ -65,7 +65,7 @@ export function WasteAnalytics() {
           <div className="space-y-2">
             {zoneComparison.map((z) => (
               <div key={z.zone} className="flex items-center gap-3">
-                <span className="text-[11px] text-foreground w-24 shrink-0">{z.zone}</span>
+                <span className="text-[10px] sm:text-[11px] text-foreground w-20 sm:w-24 shrink-0 truncate">{z.zone}</span>
                 <div className="flex-1 h-2 rounded-full bg-muted overflow-hidden">
                   <div
                     className={`h-full rounded-full transition-all ${getBarColor(z.avg)}`}

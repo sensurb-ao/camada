@@ -74,9 +74,9 @@ export function ContainerMap() {
 
   return (
     <div className="border border-border rounded-md bg-card overflow-hidden">
-      <div className="flex items-center justify-between px-4 py-3 border-b border-border">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between px-3 sm:px-4 py-2.5 sm:py-3 border-b border-border gap-2">
         <h3 className="text-sm font-semibold text-foreground">Mapa de Contentores — Luanda</h3>
-        <div className="flex items-center gap-3 text-[11px] text-muted-foreground">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-[10px] sm:text-[11px] text-muted-foreground">
           {legend.map((l) => (
             <span key={l.label} className="flex items-center gap-1">
               <span className={`h-2 w-2 rounded-full ${l.color}`} />
@@ -86,7 +86,7 @@ export function ContainerMap() {
         </div>
       </div>
 
-      <div className="relative w-full" style={{ paddingBottom: "45%" }}>
+      <div className="relative w-full" style={{ paddingBottom: "50%" }}>
         <div className="absolute inset-0 bg-gradient-to-br from-muted/60 to-muted">
           {/* Grid */}
           <svg className="absolute inset-0 w-full h-full opacity-10">
@@ -105,7 +105,7 @@ export function ContainerMap() {
               className="absolute border border-info/15 bg-info/5 rounded"
               style={{ left: `${z.x}%`, top: `${z.y}%`, width: `${z.w}%`, height: `${z.h}%` }}
             >
-              <span className="absolute top-1 left-1.5 text-[9px] font-medium text-info/50">{z.name}</span>
+              <span className="absolute top-0.5 left-1 text-[8px] sm:text-[9px] font-medium text-info/50 truncate max-w-full">{z.name}</span>
             </div>
           ))}
 
@@ -121,9 +121,9 @@ export function ContainerMap() {
                 {c.status === "critical" && (
                   <span className={`absolute -inset-1 rounded-full bg-destructive animate-ping opacity-30`} />
                 )}
-                <div className={`relative h-3.5 w-3.5 rounded-full ${getFillColor(c.status)} border-2 border-card shadow-sm transition-transform group-hover:scale-150`} />
+                <div className={`relative h-3 w-3 sm:h-3.5 sm:w-3.5 rounded-full ${getFillColor(c.status)} border-2 border-card shadow-sm transition-transform group-hover:scale-150`} />
               </div>
-              <div className="absolute -bottom-7 left-1/2 -translate-x-1/2 bg-foreground/90 text-primary-foreground text-[9px] px-2 py-1 rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity z-10">
+              <div className="absolute -bottom-7 left-1/2 -translate-x-1/2 bg-foreground/90 text-primary-foreground text-[9px] px-2 py-1 rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity z-10 hidden sm:block">
                 {c.id} · {c.fill}%
               </div>
             </button>
@@ -132,35 +132,35 @@ export function ContainerMap() {
 
         {/* Detail panel */}
         {selected && (
-          <div className="absolute top-3 right-3 w-56 bg-card border border-border rounded-md shadow-lg z-20 overflow-hidden">
-            <div className="flex items-center justify-between px-3 py-2 border-b border-border">
-              <span className="text-xs font-semibold text-foreground">{selected.id} — {selected.zone}</span>
-              <button onClick={() => setSelected(null)} className="text-muted-foreground hover:text-foreground">
+          <div className="absolute top-2 right-2 sm:top-3 sm:right-3 w-44 sm:w-56 bg-card border border-border rounded-md shadow-lg z-20 overflow-hidden max-h-[90%] overflow-y-auto">
+            <div className="flex items-center justify-between px-2.5 sm:px-3 py-2 border-b border-border">
+              <span className="text-[11px] font-semibold text-foreground truncate">{selected.id} — {selected.zone}</span>
+              <button onClick={() => setSelected(null)} className="text-muted-foreground hover:text-foreground shrink-0 ml-1">
                 <X className="h-3.5 w-3.5" />
               </button>
             </div>
-            <div className="p-3 space-y-2.5">
+            <div className="p-2.5 sm:p-3 space-y-2">
               {/* Fill level */}
               <div>
-                <div className="flex justify-between text-[11px] mb-1">
+                <div className="flex justify-between text-[10px] sm:text-[11px] mb-1">
                   <span className="text-muted-foreground">Nível de enchimento</span>
                   <span className="font-semibold" style={{ color: getFillStroke(selected.status) }}>{selected.fill}%</span>
                 </div>
-                <div className="h-2 rounded-full bg-muted overflow-hidden">
+                <div className="h-1.5 sm:h-2 rounded-full bg-muted overflow-hidden">
                   <div className={`h-full rounded-full ${getFillColor(selected.status)} transition-all`} style={{ width: `${selected.fill}%` }} />
                 </div>
               </div>
               {/* Mini history chart */}
               <div>
-                <span className="text-[10px] text-muted-foreground">Evolução recente</span>
-                <div className="flex items-end gap-1 h-8 mt-1">
+                <span className="text-[9px] sm:text-[10px] text-muted-foreground">Evolução recente</span>
+                <div className="flex items-end gap-1 h-6 sm:h-8 mt-1">
                   {selected.history.map((v, i) => (
                     <div key={i} className="flex-1 rounded-t" style={{ height: `${v}%`, backgroundColor: getFillStroke(selected.status), opacity: 0.4 + (i * 0.15) }} />
                   ))}
                 </div>
               </div>
               {/* Info rows */}
-              <div className="space-y-1 text-[11px]">
+              <div className="space-y-1 text-[10px] sm:text-[11px]">
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Última leitura</span>
                   <span className="text-foreground">{selected.lastUpdate} atrás</span>

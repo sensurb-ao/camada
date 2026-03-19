@@ -14,21 +14,21 @@ const Index = () => {
         <AppSidebar />
         <div className="flex-1 flex flex-col min-w-0">
           <SystemPulseBar />
-          <main className="flex-1 overflow-y-auto p-4 lg:p-6 space-y-4">
+          <main className="flex-1 overflow-y-auto p-3 sm:p-4 lg:p-6 space-y-3 sm:space-y-4">
             {/* Camada 1 — Status Geral com Gauges */}
             <StatusGauges />
 
             {/* Camada 2 — Mapa + Alertas */}
-            <div className="grid grid-cols-1 xl:grid-cols-3 gap-4">
-              <div className="xl:col-span-2">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-3 sm:gap-4">
+              <div className="lg:col-span-2">
                 <ContainerMap />
               </div>
               <AlertsFeed />
             </div>
 
             {/* Camada 3 — Prioridades + Análise */}
-            <div className="grid grid-cols-1 xl:grid-cols-3 gap-4">
-              <div className="xl:col-span-2">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-3 sm:gap-4">
+              <div className="lg:col-span-2">
                 <CollectionPriorities />
               </div>
               <WasteAnalytics />
