@@ -24,7 +24,7 @@ const Login = () => {
     setLoading(true);
     setTimeout(() => {
       setLoading(false);
-      navigate("/selecionar-perfil");
+      navigate("/dashboard");
     }, 800);
   };
 
