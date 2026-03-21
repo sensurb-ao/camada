@@ -9,6 +9,7 @@ import {
   FileBarChart,
   Settings,
   Recycle,
+  Signal,
 } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import {
