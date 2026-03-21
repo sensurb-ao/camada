@@ -26,7 +26,7 @@ import {
 
 const navItems = [
   { title: "Dashboard", url: "/dashboard", icon: LayoutDashboard },
-  { title: "Rotas", url: "/rotas", icon: Route },
+  { title: "Sensores", url: "/sensores", icon: Signal },
   { title: "Camiões", url: "/camioes", icon: Truck },
   { title: "Equipas", url: "/equipas", icon: Users },
   { title: "Recolhas", url: "/recolhas", icon: PackageCheck },
