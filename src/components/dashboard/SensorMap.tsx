@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Wifi, WifiOff, AlertTriangle, BatteryLow, Signal, MapPin, Calendar, ThermometerSun, X } from "lucide-react";
+import { Wifi, WifiOff, AlertTriangle, BatteryLow, Signal, MapPin, Calendar, ThermometerSun, Trash2, X } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
 const sensorPoints = [
