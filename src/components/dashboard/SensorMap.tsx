@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Wifi, WifiOff, AlertTriangle, BatteryLow, Signal, MapPin, Calendar, ThermometerSun, X } from "lucide-react";
+import { Wifi, WifiOff, AlertTriangle, BatteryLow, Signal, MapPin, Calendar, ThermometerSun, Trash2, X } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
 const sensorPoints = [
@@ -107,11 +107,13 @@ export function SensorMap() {
                   onClick={() => setSelected(s)}
                   title={`${s.id} — ${s.zone}`}
                 >
-                  <div className="relative">
+                  <div className="relative flex items-center justify-center">
                     {cfg.pulse && (
-                      <span className={`absolute inset-0 rounded-full ${cfg.color} animate-ping opacity-40`} />
+                      <span className={`absolute h-6 w-6 rounded-full ${cfg.color} animate-ping opacity-40`} />
                     )}
-                    <div className={`relative h-3 w-3 rounded-full ${cfg.color} border-2 border-card shadow-sm`} />
+                    <div className={`relative flex items-center justify-center h-6 w-6 rounded-full ${cfg.color} border-2 border-card shadow-sm`}>
+                      <Trash2 className="h-3 w-3 text-card" />
+                    </div>
                   </div>
                   <div className="absolute -bottom-7 left-1/2 -translate-x-1/2 bg-foreground/90 text-primary-foreground text-[9px] px-2 py-1 rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity z-10">
                     <div className="font-medium">{s.id} · {s.zone}</div>
