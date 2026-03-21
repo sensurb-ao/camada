@@ -3,6 +3,8 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import Login from "./pages/Login.tsx";
+import SelecionarPerfil from "./pages/SelecionarPerfil.tsx";
 import Index from "./pages/Index.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import RotasPage from "./pages/Rotas.tsx";
@@ -23,6 +25,8 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <Routes>
+          <Route path="/login" element={<Login />} />
+          <Route path="/selecionar-perfil" element={<SelecionarPerfil />} />
           <Route path="/" element={<Index />} />
           <Route path="/rotas" element={<RotasPage />} />
           <Route path="/camioes" element={<CamioesPage />} />
@@ -32,7 +36,6 @@ const App = () => (
           <Route path="/incidentes" element={<IncidentesPage />} />
           <Route path="/relatorios" element={<RelatoriosPage />} />
           <Route path="/configuracoes" element={<ConfiguracoesPage />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
