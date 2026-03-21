@@ -28,6 +28,7 @@ const navItems = [
   { title: "Dashboard", url: "/dashboard", icon: LayoutDashboard },
   { title: "Sensores", url: "/sensores", icon: Signal },
   { title: "Rotas", url: "/rotas", icon: Route },
+  { title: "Camiões", url: "/camioes", icon: Truck },
   { title: "Equipas", url: "/equipas", icon: Users },
   { title: "Recolhas", url: "/recolhas", icon: PackageCheck },
   { title: "Zonas", url: "/zonas", icon: MapPin },
