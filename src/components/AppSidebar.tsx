@@ -24,7 +24,7 @@ import {
 } from "@/components/ui/sidebar";
 
 const navItems = [
-  { title: "Dashboard", url: "/", icon: LayoutDashboard },
+  { title: "Dashboard", url: "/dashboard", icon: LayoutDashboard },
   { title: "Rotas", url: "/rotas", icon: Route },
   { title: "Camiões", url: "/camioes", icon: Truck },
   { title: "Equipas", url: "/equipas", icon: Users },
