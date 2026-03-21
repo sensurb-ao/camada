@@ -15,6 +15,7 @@ import ZonasPage from "./pages/Zonas.tsx";
 import IncidentesPage from "./pages/Incidentes.tsx";
 import RelatoriosPage from "./pages/Relatorios.tsx";
 import ConfiguracoesPage from "./pages/Configuracoes.tsx";
+import SensoresPage from "./pages/Sensores.tsx";
 
 const queryClient = new QueryClient();
 
@@ -28,6 +29,7 @@ const App = () => (
           <Route path="/" element={<SelecionarPerfil />} />
           <Route path="/login" element={<Login />} />
           <Route path="/dashboard" element={<Index />} />
+          <Route path="/sensores" element={<SensoresPage />} />
           <Route path="/rotas" element={<RotasPage />} />
           <Route path="/camioes" element={<CamioesPage />} />
           <Route path="/equipas" element={<EquipasPage />} />
