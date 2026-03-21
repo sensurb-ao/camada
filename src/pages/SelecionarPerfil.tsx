@@ -8,14 +8,14 @@ const profiles = [
     label: "Empresa",
     description: "Gerir operações, equipas e contentores da empresa",
     icon: Building2,
-    route: "/",
+    route: "/login",
   },
   {
     id: "funcionario",
     label: "Funcionário",
     description: "Acompanhar rotas, recolhas e tarefas atribuídas",
     icon: HardHat,
-    route: "/",
+    route: "/login",
   },
 ];
 
