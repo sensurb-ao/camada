@@ -1,7 +1,17 @@
-import { Bell, Search, Truck, AlertTriangle, WifiOff, User } from "lucide-react";
+import { Bell, Search, Truck, AlertTriangle, WifiOff, User, LogOut } from "lucide-react";
 import { SidebarTrigger } from "@/components/ui/sidebar";
+import { useAuth } from "@/contexts/AuthContext";
+import { useNavigate } from "react-router-dom";
 
 export function SystemPulseBar() {
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    logout();
+    navigate("/");
+  };
+
   return (
     <header className="h-12 sm:h-14 border-b border-border bg-card flex items-center justify-between px-3 sm:px-4 gap-2 sm:gap-4 shrink-0">
       <div className="flex items-center gap-2 sm:gap-3 min-w-0">
@@ -43,8 +53,17 @@ export function SystemPulseBar() {
           <div className="h-7 w-7 rounded-full bg-primary flex items-center justify-center">
             <User className="h-3.5 w-3.5 text-primary-foreground" />
           </div>
-          <span className="text-xs font-medium text-foreground hidden lg:block">Admin</span>
+          <span className="text-xs font-medium text-foreground hidden lg:block">
+            {user?.name ?? "Admin"}
+          </span>
         </div>
+        <button
+          onClick={handleLogout}
+          className="p-1.5 rounded-md hover:bg-muted transition-colors text-muted-foreground hover:text-destructive"
+          title="Terminar sessão"
+        >
+          <LogOut className="h-4 w-4" />
+        </button>
       </div>
     </header>
   );

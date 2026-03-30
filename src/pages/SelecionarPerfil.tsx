@@ -1,31 +1,36 @@
 import { useNavigate } from "react-router-dom";
-import { Building2, HardHat, Recycle } from "lucide-react";
+import { Shield, Building2, Recycle } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
+import { useAuth } from "@/contexts/AuthContext";
+import type { UserRole } from "@/types/auth";
 
-const profiles = [
+const profiles: { id: UserRole; label: string; description: string; icon: typeof Shield }[] = [
   {
-    id: "empresa",
-    label: "Empresa",
-    description: "Gerir operações, equipas e contentores da empresa",
-    icon: Building2,
-    route: "/login",
+    id: "super_admin",
+    label: "Super Admin",
+    description: "Gerir tenants, utilizadores e configurações da plataforma",
+    icon: Shield,
   },
   {
-    id: "funcionario",
-    label: "Funcionário",
-    description: "Acompanhar rotas, recolhas e tarefas atribuídas",
-    icon: HardHat,
-    route: "/login",
+    id: "admin",
+    label: "Admin Empresa",
+    description: "Aceder à dashboard operacional, sensores e equipas",
+    icon: Building2,
   },
 ];
 
 const SelecionarPerfil = () => {
   const navigate = useNavigate();
+  const { setRole } = useAuth();
+
+  const handleSelect = (role: UserRole) => {
+    setRole(role);
+    navigate("/login");
+  };
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary/5 via-background to-success/5 p-4">
       <div className="w-full max-w-md space-y-6">
-        {/* Logo */}
         <div className="flex flex-col items-center gap-2">
           <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-success shadow-lg shadow-success/25">
             <Recycle className="h-6 w-6 text-success-foreground" />
@@ -33,7 +38,6 @@ const SelecionarPerfil = () => {
           <h1 className="text-xl font-bold text-foreground tracking-tight">Sensurb</h1>
         </div>
 
-        {/* Selection */}
         <div className="text-center space-y-1">
           <h2 className="text-lg font-semibold text-foreground">Selecionar Perfil</h2>
           <p className="text-xs text-muted-foreground">Como pretende aceder à plataforma?</p>
@@ -43,7 +47,7 @@ const SelecionarPerfil = () => {
           {profiles.map((profile) => (
             <Card
               key={profile.id}
-              onClick={() => navigate(profile.route)}
+              onClick={() => handleSelect(profile.id)}
               className="cursor-pointer border-border/50 shadow-md hover:shadow-lg hover:border-success/40 transition-all duration-200 group"
             >
               <CardContent className="flex items-center gap-4 p-5">

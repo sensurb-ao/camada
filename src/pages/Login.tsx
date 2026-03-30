@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
+import { useAuth } from "@/contexts/AuthContext";
 
 const Login = () => {
   const [email, setEmail] = useState("");
@@ -14,6 +15,7 @@ const Login = () => {
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
   const { toast } = useToast();
+  const { role, login } = useAuth();
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
@@ -21,26 +23,32 @@ const Login = () => {
       toast({ title: "Preencha todos os campos", variant: "destructive" });
       return;
     }
+    if (!role) {
+      toast({ title: "Selecione um perfil primeiro", variant: "destructive" });
+      navigate("/");
+      return;
+    }
     setLoading(true);
     setTimeout(() => {
+      login(email, password);
       setLoading(false);
-      navigate("/dashboard");
+      navigate(role === "super_admin" ? "/super-admin" : "/dashboard");
     }, 800);
   };
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary/5 via-background to-success/5 p-4">
       <div className="w-full max-w-sm space-y-6">
-        {/* Logo */}
         <div className="flex flex-col items-center gap-2">
           <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-success shadow-lg shadow-success/25">
             <Recycle className="h-6 w-6 text-success-foreground" />
           </div>
           <h1 className="text-xl font-bold text-foreground tracking-tight">Sensurb</h1>
-          <p className="text-xs text-muted-foreground">Gestão Inteligente de Resíduos</p>
+          <p className="text-xs text-muted-foreground">
+            {role === "super_admin" ? "Acesso Super Admin" : "Acesso Admin Empresa"}
+          </p>
         </div>
 
-        {/* Login Card */}
         <Card className="border-border/50 shadow-xl shadow-primary/5">
           <CardContent className="pt-6 space-y-5">
             <div className="text-center space-y-1">
