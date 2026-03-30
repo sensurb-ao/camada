@@ -1,5 +1,7 @@
-import { Bell, Search, Truck, AlertTriangle, WifiOff, User } from "lucide-react";
+import { Bell, Search, Truck, AlertTriangle, WifiOff, User, LogOut } from "lucide-react";
 import { SidebarTrigger } from "@/components/ui/sidebar";
+import { useAuth } from "@/contexts/AuthContext";
+import { useNavigate } from "react-router-dom";
 
 export function SystemPulseBar() {
   return (
