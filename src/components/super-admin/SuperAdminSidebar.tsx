@@ -5,8 +5,9 @@ import {
   ScrollText,
   CreditCard,
   Settings,
-  Recycle,
   Shield,
+  Receipt,
+  Landmark,
 } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import {
@@ -24,11 +25,13 @@ import {
 
 const mainNav = [
   { title: "Visão Geral", url: "/super-admin", icon: LayoutDashboard },
-  { title: "Tenants", url: "/super-admin/tenants", icon: Building2 },
+  { title: "Entidades", url: "/super-admin/tenants", icon: Building2 },
   { title: "Utilizadores", url: "/super-admin/utilizadores", icon: Users },
+  { title: "Gestão de Entidades", url: "/super-admin/entidades", icon: Landmark },
 ];
 
 const systemNav = [
+  { title: "Cobrança", url: "/super-admin/cobranca", icon: Receipt },
   { title: "Logs de Auditoria", url: "/super-admin/auditoria", icon: ScrollText },
   { title: "Planos e Contratos", url: "/super-admin/planos", icon: CreditCard },
   { title: "Configurações", url: "/super-admin/configuracoes", icon: Settings },
