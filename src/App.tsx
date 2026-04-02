@@ -30,6 +30,8 @@ import UsersPage from "./pages/super-admin/Users";
 import AuditLogsPage from "./pages/super-admin/AuditLogs";
 import PlansPage from "./pages/super-admin/Plans";
 import SuperAdminSettings from "./pages/super-admin/Settings";
+import BillingPage from "./pages/super-admin/Billing";
+import EntitiesPage from "./pages/super-admin/Entities";
 
 const queryClient = new QueryClient();
 
