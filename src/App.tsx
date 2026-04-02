@@ -55,7 +55,8 @@ const App = () => (
               <Route path="auditoria" element={<AuditLogsPage />} />
               <Route path="planos" element={<PlansPage />} />
               <Route path="configuracoes" element={<SuperAdminSettings />} />
-            </Route>
+              <Route path="cobranca" element={<BillingPage />} />
+              <Route path="entidades" element={<EntitiesPage />} />
 
             {/* Admin (Tenant) */}
             <Route path="/dashboard" element={<AdminLayout />}>
