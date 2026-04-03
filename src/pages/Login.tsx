@@ -17,6 +17,13 @@ const Login = () => {
   const { toast } = useToast();
   const { role, login } = useAuth();
 
+  const roleLabel =
+    role === "super_admin"
+      ? "Acesso Super Admin"
+      : role === "employee"
+        ? "Acesso Funcionário"
+        : "Acesso Admin Empresa";
+
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
     if (!email || !password) {
@@ -32,7 +39,13 @@ const Login = () => {
     setTimeout(() => {
       login(email, password);
       setLoading(false);
-      navigate(role === "super_admin" ? "/super-admin" : "/dashboard");
+      navigate(
+        role === "super_admin"
+          ? "/super-admin"
+          : role === "employee"
+            ? "/monitoramento"
+            : "/dashboard",
+      );
     }, 800);
   };
 
@@ -44,9 +57,7 @@ const Login = () => {
             <Recycle className="h-6 w-6 text-success-foreground" />
           </div>
           <h1 className="text-xl font-bold text-foreground tracking-tight">Sensurb</h1>
-          <p className="text-xs text-muted-foreground">
-            {role === "super_admin" ? "Acesso Super Admin" : "Acesso Admin Empresa"}
-          </p>
+          <p className="text-xs text-muted-foreground">{roleLabel}</p>
         </div>
 
         <Card className="border-border/50 shadow-xl shadow-primary/5">

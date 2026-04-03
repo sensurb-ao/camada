@@ -21,6 +21,8 @@ import IncidentesPage from "./pages/Incidentes";
 import RelatoriosPage from "./pages/Relatorios";
 import ConfiguracoesPage from "./pages/Configuracoes";
 import SensoresPage from "./pages/Sensores";
+import EmployeeLayout from "./layouts/EmployeeLayout";
+import EmployeeDashboard from "./pages/EmployeeDashboard";
 
 // Super Admin pages
 import SuperAdminLayout from "./layouts/SuperAdminLayout";
@@ -63,6 +65,12 @@ const App = () => (
             <Route path="/dashboard" element={<AdminLayout />}>
               <Route index element={<Index />} />
             </Route>
+
+            {/* Employee */}
+            <Route path="/monitoramento" element={<EmployeeLayout />}>
+              <Route index element={<EmployeeDashboard />} />
+            </Route>
+
             <Route path="/sensores" element={<AdminLayout />}>
               <Route index element={<SensoresPage />} />
             </Route>
