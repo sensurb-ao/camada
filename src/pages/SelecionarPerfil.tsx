@@ -1,21 +1,21 @@
 import { useNavigate } from "react-router-dom";
-import { Shield, Building2, Recycle } from "lucide-react";
+import { Shield, Building2, Recycle, MonitorDot } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { useAuth } from "@/contexts/AuthContext";
 import type { UserRole } from "@/types/auth";
 
 const profiles: { id: UserRole; label: string; description: string; icon: typeof Shield }[] = [
   {
-    id: "super_admin",
-    label: "Super Admin",
-    description: "Gerir tenants, utilizadores e configurações da plataforma",
-    icon: Shield,
-  },
-  {
     id: "admin",
     label: "Admin Empresa",
-    description: "Aceder à dashboard operacional, sensores e equipas",
+    description: "Gerir a operação da empresa e emitir credenciais para colaboradores",
     icon: Building2,
+  },
+  {
+    id: "employee",
+    label: "Funcionário",
+    description: "Monitorizar sensores, alertas e o fluxo operacional em tempo real",
+    icon: MonitorDot,
   },
 ];
 

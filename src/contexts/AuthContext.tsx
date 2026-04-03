@@ -16,20 +16,38 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<UserProfile | null>(null);
   const [role, setRoleState] = useState<UserRole | null>(null);
 
+  const roleProfiles: Record<UserRole, Omit<UserProfile, "id" | "email">> = {
+    super_admin: {
+      name: "Super Admin",
+      role: "super_admin",
+    },
+    admin: {
+      name: "Admin Empresa",
+      role: "admin",
+      tenantId: "tenant-001",
+      tenantName: "LuandaLimpa, Lda.",
+    },
+    employee: {
+      name: "Funcionário Operacional",
+      role: "employee",
+      tenantId: "tenant-001",
+      tenantName: "LuandaLimpa, Lda.",
+    },
+  };
+
   const setRole = useCallback((newRole: UserRole) => {
     setRoleState(newRole);
   }, []);
 
   const login = useCallback(
     (email: string, _password: string) => {
+      if (!role) return;
+
       // Mock login — frontend only
       const profile: UserProfile = {
         id: crypto.randomUUID(),
-        name: role === "super_admin" ? "Super Admin" : "Admin Empresa",
         email,
-        role: role!,
-        tenantId: role === "admin" ? "tenant-001" : undefined,
-        tenantName: role === "admin" ? "LuandaLimpa, Lda." : undefined,
+        ...roleProfiles[role],
       };
       setUser(profile);
     },
