@@ -26,16 +26,16 @@ import {
 
 const navItems = [
   { title: "Dashboard", url: "/dashboard", icon: LayoutDashboard },
-  { title: "Colaboradores", url: "/colaboradores", icon: Users },
-  { title: "Sensores", url: "/sensores", icon: Signal },
-  { title: "Rotas", url: "/rotas", icon: Route },
-  { title: "Camiões", url: "/camioes", icon: Truck },
-  { title: "Equipas", url: "/equipas", icon: Users },
-  { title: "Recolhas", url: "/recolhas", icon: PackageCheck },
-  { title: "Zonas", url: "/zonas", icon: MapPin },
-  { title: "Incidentes", url: "/incidentes", icon: AlertTriangle },
-  { title: "Relatórios", url: "/relatorios", icon: FileBarChart },
-  { title: "Configurações", url: "/configuracoes", icon: Settings },
+  { title: "Colaboradores", url: "/dashboard/colaboradores", icon: Users },
+  { title: "Sensores", url: "/dashboard/sensores", icon: Signal },
+  { title: "Rotas", url: "/dashboard/rotas", icon: Route },
+  { title: "Camiões", url: "/dashboard/camioes", icon: Truck },
+  { title: "Equipas", url: "/dashboard/equipas", icon: Users },
+  { title: "Recolhas", url: "/dashboard/recolhas", icon: PackageCheck },
+  { title: "Zonas", url: "/dashboard/zonas", icon: MapPin },
+  { title: "Incidentes", url: "/dashboard/incidentes", icon: AlertTriangle },
+  { title: "Relatórios", url: "/dashboard/relatorios", icon: FileBarChart },
+  { title: "Configurações", url: "/dashboard/configuracoes", icon: Settings },
 ];
 
 export function AppSidebar() {
@@ -71,7 +71,7 @@ export function AppSidebar() {
                   <SidebarMenuButton asChild>
                     <NavLink
                       to={item.url}
-                      end={item.url === "/"}
+                      end={item.url === "/dashboard"}
                       className="flex items-center gap-2.5 px-3 py-2 rounded-md text-sm text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground transition-colors"
                       activeClassName="bg-sidebar-accent text-sidebar-accent-foreground font-medium"
                     >

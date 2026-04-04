@@ -1,4 +1,4 @@
-import { ActivitySquare, RadioTower, Recycle } from "lucide-react";
+import { ActivitySquare, History, AlertTriangle, CalendarClock, RadioTower, Recycle } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import {
   Sidebar,
@@ -14,6 +14,9 @@ import {
 
 const navItems = [
   { title: "Monitoramento", url: "/monitoramento", icon: ActivitySquare },
+  { title: "Histórico de Recolhas", url: "/monitoramento/historico", icon: History },
+  { title: "Registo de Incidentes", url: "/monitoramento/incidentes", icon: AlertTriangle },
+  { title: "Turnos & Escalas", url: "/monitoramento/turnos", icon: CalendarClock },
 ];
 
 export function EmployeeSidebar() {
@@ -47,7 +50,7 @@ export function EmployeeSidebar() {
                   <SidebarMenuButton asChild>
                     <NavLink
                       to={item.url}
-                      end
+                      end={item.url === "/monitoramento"}
                       className="flex items-center gap-2.5 px-3 py-2 rounded-md text-sm text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground transition-colors"
                       activeClassName="bg-sidebar-accent text-sidebar-accent-foreground font-medium"
                     >
@@ -65,10 +68,10 @@ export function EmployeeSidebar() {
           <div className="mx-3 mt-auto rounded-xl border border-sidebar-border bg-sidebar-accent/40 p-3">
             <div className="flex items-center gap-2 text-sidebar-foreground">
               <RadioTower className="h-4 w-4 text-success" />
-              <span className="text-xs font-medium">Vista apenas de monitoramento</span>
+              <span className="text-xs font-medium">Vista de monitoramento</span>
             </div>
             <p className="mt-2 text-[10px] leading-relaxed text-sidebar-muted">
-              Acompanhe sensores, alertas críticos e o fluxo operacional sem permissões de gestão.
+              Acompanhe sensores, alertas críticos e o fluxo operacional.
             </p>
           </div>
         )}

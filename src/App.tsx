@@ -27,6 +27,9 @@ import AdminColaboradores from "./pages/admin/Colaboradores";
 // Employee layout + pages
 import EmployeeLayout from "./layouts/EmployeeLayout";
 import EmployeeDashboard from "./pages/employee/Dashboard";
+import EmployeeHistorico from "./pages/employee/Historico";
+import EmployeeIncidentes from "./pages/employee/Incidentes";
+import EmployeeTurnos from "./pages/employee/Turnos";
 
 // Super Admin layout + pages
 import SuperAdminLayout from "./layouts/SuperAdminLayout";
@@ -65,44 +68,27 @@ const App = () => (
               <Route path="entidades" element={<EntitiesPage />} />
             </Route>
 
-            {/* Admin (Tenant / Empresa) */}
+            {/* Admin (Tenant / Empresa) — all under /dashboard/* */}
             <Route path="/dashboard" element={<AdminLayout />}>
               <Route index element={<AdminDashboard />} />
-            </Route>
-            <Route path="/colaboradores" element={<AdminLayout />}>
-              <Route index element={<AdminColaboradores />} />
-            </Route>
-            <Route path="/sensores" element={<AdminLayout />}>
-              <Route index element={<AdminSensores />} />
-            </Route>
-            <Route path="/rotas" element={<AdminLayout />}>
-              <Route index element={<AdminRotas />} />
-            </Route>
-            <Route path="/camioes" element={<AdminLayout />}>
-              <Route index element={<AdminCamioes />} />
-            </Route>
-            <Route path="/equipas" element={<AdminLayout />}>
-              <Route index element={<AdminEquipas />} />
-            </Route>
-            <Route path="/recolhas" element={<AdminLayout />}>
-              <Route index element={<AdminRecolhas />} />
-            </Route>
-            <Route path="/zonas" element={<AdminLayout />}>
-              <Route index element={<AdminZonas />} />
-            </Route>
-            <Route path="/incidentes" element={<AdminLayout />}>
-              <Route index element={<AdminIncidentes />} />
-            </Route>
-            <Route path="/relatorios" element={<AdminLayout />}>
-              <Route index element={<AdminRelatorios />} />
-            </Route>
-            <Route path="/configuracoes" element={<AdminLayout />}>
-              <Route index element={<AdminConfiguracoes />} />
+              <Route path="colaboradores" element={<AdminColaboradores />} />
+              <Route path="sensores" element={<AdminSensores />} />
+              <Route path="rotas" element={<AdminRotas />} />
+              <Route path="camioes" element={<AdminCamioes />} />
+              <Route path="equipas" element={<AdminEquipas />} />
+              <Route path="recolhas" element={<AdminRecolhas />} />
+              <Route path="zonas" element={<AdminZonas />} />
+              <Route path="incidentes" element={<AdminIncidentes />} />
+              <Route path="relatorios" element={<AdminRelatorios />} />
+              <Route path="configuracoes" element={<AdminConfiguracoes />} />
             </Route>
 
-            {/* Employee */}
+            {/* Employee — all under /monitoramento/* */}
             <Route path="/monitoramento" element={<EmployeeLayout />}>
               <Route index element={<EmployeeDashboard />} />
+              <Route path="historico" element={<EmployeeHistorico />} />
+              <Route path="incidentes" element={<EmployeeIncidentes />} />
+              <Route path="turnos" element={<EmployeeTurnos />} />
             </Route>
 
             <Route path="*" element={<NotFound />} />
