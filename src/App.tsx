@@ -23,6 +23,8 @@ import AdminIncidentes from "./pages/admin/Incidentes";
 import AdminRelatorios from "./pages/admin/Relatorios";
 import AdminConfiguracoes from "./pages/admin/Configuracoes";
 import AdminColaboradores from "./pages/admin/Colaboradores";
+import AdminPerformance from "./pages/admin/Performance";
+import AdminPagamento from "./pages/admin/Pagamento";
 
 // Employee layout + pages
 import EmployeeLayout from "./layouts/EmployeeLayout";
@@ -81,6 +83,8 @@ const App = () => (
               <Route path="incidentes" element={<AdminIncidentes />} />
               <Route path="relatorios" element={<AdminRelatorios />} />
               <Route path="configuracoes" element={<AdminConfiguracoes />} />
+              <Route path="performance" element={<AdminPerformance />} />
+              <Route path="pagamento" element={<AdminPagamento />} />
             </Route>
 
             {/* Employee — all under /monitoramento/* */}
