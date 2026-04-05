@@ -80,9 +80,7 @@ export function WasteAnalytics() {
             ))}
           </div>
         </div>
-
-
-
+      </div>
     </div>
   );
 }
