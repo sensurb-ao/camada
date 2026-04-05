@@ -1,4 +1,9 @@
-import { PackageCheck, Clock, CheckCircle2, XCircle } from "lucide-react";
+import { useState } from "react";
+import { PackageCheck, Clock, CheckCircle2, XCircle, Search, Filter, Download } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { useToast } from "@/hooks/use-toast";
 
 const recolhas = [
   { id: "REC-001", zona: "Ingombota", rota: "Rota 1", equipa: "Delta", hora: "06:15", status: "concluída", volume: "3.2 ton" },
@@ -18,10 +23,31 @@ const statusStyle: Record<string, { color: string; icon: React.ElementType }> = 
   "não realizada": { color: "bg-destructive/10 text-destructive", icon: XCircle },
 };
 
+const zonas = ["Ingombota", "Maianga", "Rangel", "Sambizanga", "Cazenga", "Viana"];
+
 export default function RecolhasPage() {
+  const [search, setSearch] = useState("");
+  const [filterStatus, setFilterStatus] = useState("all");
+  const [filterZona, setFilterZona] = useState("all");
+  const { toast } = useToast();
+
+  const filtered = recolhas.filter(r => {
+    const matchSearch = r.id.toLowerCase().includes(search.toLowerCase()) || r.zona.toLowerCase().includes(search.toLowerCase()) || r.equipa.toLowerCase().includes(search.toLowerCase());
+    const matchStatus = filterStatus === "all" || r.status === filterStatus;
+    const matchZona = filterZona === "all" || r.zona === filterZona;
+    return matchSearch && matchStatus && matchZona;
+  });
+
+  const handleExport = () => { toast({ title: "Exportação de dados de recolhas iniciada" }); };
+
   return (
     <div className="space-y-4">
-      <h1 className="text-lg font-semibold text-foreground">Recolhas</h1>
+      <div className="flex items-center justify-between">
+        <h1 className="text-lg font-semibold text-foreground">Recolhas</h1>
+        <Button size="sm" variant="outline" className="gap-1.5" onClick={handleExport}>
+          <Download className="h-3.5 w-3.5" />Exportar
+        </Button>
+      </div>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         {[
@@ -30,13 +56,40 @@ export default function RecolhasPage() {
           { label: "Em Andamento", value: recolhas.filter(r => r.status === "em andamento").length, color: "text-info" },
           { label: "Não Realizadas", value: recolhas.filter(r => r.status === "não realizada").length, color: "text-destructive" },
         ].map(s => (
-          <div key={s.label} className="status-strip">
-            <div>
-              <div className={`text-lg font-semibold leading-none ${s.color}`}>{s.value}</div>
-              <div className="text-[11px] text-muted-foreground mt-0.5">{s.label}</div>
-            </div>
+          <div key={s.label} className="border border-border rounded-md bg-card p-3">
+            <div className={`text-lg font-semibold leading-none ${s.color}`}>{s.value}</div>
+            <div className="text-[11px] text-muted-foreground mt-0.5">{s.label}</div>
           </div>
         ))}
+      </div>
+
+      {/* Filters */}
+      <div className="flex flex-col sm:flex-row gap-2">
+        <div className="relative flex-1">
+          <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
+          <Input placeholder="Pesquisar por ID, zona ou equipa..." className="pl-8 h-9 text-xs" value={search} onChange={e => setSearch(e.target.value)} />
+        </div>
+        <Select value={filterStatus} onValueChange={setFilterStatus}>
+          <SelectTrigger className="w-full sm:w-40 h-9 text-xs">
+            <Filter className="h-3 w-3 mr-1" /><SelectValue placeholder="Estado" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">Todos os estados</SelectItem>
+            <SelectItem value="concluída">Concluída</SelectItem>
+            <SelectItem value="em andamento">Em Andamento</SelectItem>
+            <SelectItem value="pendente">Pendente</SelectItem>
+            <SelectItem value="não realizada">Não Realizada</SelectItem>
+          </SelectContent>
+        </Select>
+        <Select value={filterZona} onValueChange={setFilterZona}>
+          <SelectTrigger className="w-full sm:w-36 h-9 text-xs">
+            <SelectValue placeholder="Zona" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">Todas as zonas</SelectItem>
+            {zonas.map(z => <SelectItem key={z} value={z}>{z}</SelectItem>)}
+          </SelectContent>
+        </Select>
       </div>
 
       <div className="border border-border rounded-md bg-card overflow-x-auto">
@@ -53,7 +106,7 @@ export default function RecolhasPage() {
             </tr>
           </thead>
           <tbody>
-            {recolhas.map(r => {
+            {filtered.map(r => {
               const cfg = statusStyle[r.status];
               const Icon = cfg.icon;
               return (
@@ -74,6 +127,7 @@ export default function RecolhasPage() {
             })}
           </tbody>
         </table>
+        {filtered.length === 0 && <div className="py-8 text-center text-sm text-muted-foreground">Nenhuma recolha encontrada</div>}
       </div>
     </div>
   );
