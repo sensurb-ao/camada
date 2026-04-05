@@ -81,27 +81,8 @@ export function WasteAnalytics() {
           </div>
         </div>
 
-        {/* Daily criticals */}
-        <div>
-          <h4 className="text-[11px] font-medium text-muted-foreground uppercase tracking-wider mb-3">
-            Contentores Críticos por Dia
-          </h4>
-          <div className="flex items-end gap-2 h-16">
-            {dailyCriticals.map((d) => (
-              <div key={d.day} className="flex-1 flex flex-col items-center gap-1 h-full">
-                <span className="text-[9px] font-bold text-destructive">{d.count}</span>
-                <div className="w-full flex-1 flex flex-col justify-end">
-                  <div
-                    className="w-full bg-destructive/60 rounded-t transition-all"
-                    style={{ height: `${(d.count / maxDaily) * 100}%` }}
-                  />
-                </div>
-                <span className="text-[9px] text-muted-foreground">{d.day}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
+
+
     </div>
   );
 }

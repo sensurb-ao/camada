@@ -1,5 +1,6 @@
-import { Bell, Search, Truck, AlertTriangle, WifiOff } from "lucide-react";
+import { Search, Truck, AlertTriangle, WifiOff } from "lucide-react";
 import { SidebarTrigger } from "@/components/ui/sidebar";
+import { NotificationsDropdown } from "./NotificationsDropdown";
 
 export function SystemPulseBar() {
   return (
@@ -24,36 +25,19 @@ export function SystemPulseBar() {
         <span className="text-muted-foreground hidden lg:inline">88% Progresso Diário</span>
       </div>
 
-      {/* Mobile compact indicators */}
       <div className="flex md:hidden items-center gap-2 text-[10px] font-medium">
-        <span className="flex items-center gap-1 text-success">
-          <Truck className="h-3 w-3" /> 12
-        </span>
-        <span className="flex items-center gap-1 text-destructive">
-          <AlertTriangle className="h-3 w-3" /> 3
-        </span>
+        <span className="flex items-center gap-1 text-success"><Truck className="h-3 w-3" /> 12</span>
+        <span className="flex items-center gap-1 text-destructive"><AlertTriangle className="h-3 w-3" /> 3</span>
       </div>
 
       <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-        <button className="relative p-1.5 rounded-md hover:bg-muted transition-colors">
-          <Bell className="h-4 w-4 text-muted-foreground" />
-          <span className="absolute top-0.5 right-0.5 h-2 w-2 rounded-full bg-destructive animate-pulse-dot" />
-        </button>
+        <NotificationsDropdown />
       </div>
     </header>
   );
 }
-function PulseIndicator({
-  icon: Icon,
-  value,
-  label,
-  color,
-}: {
-  icon: React.ElementType;
-  value: number;
-  label: string;
-  color: string;
-}) {
+
+function PulseIndicator({ icon: Icon, value, label, color }: { icon: React.ElementType; value: number; label: string; color: string }) {
   return (
     <div className="flex items-center gap-1.5">
       <Icon className={`h-3.5 w-3.5 ${color}`} />
