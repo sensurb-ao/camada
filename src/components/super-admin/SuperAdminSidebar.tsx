@@ -7,9 +7,12 @@ import {
   Settings,
   Shield,
   Receipt,
-  Landmark,
+  LogOut,
+  ArrowLeftRight,
 } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
+import { useAuth } from "@/contexts/AuthContext";
+import { useNavigate } from "react-router-dom";
 import {
   Sidebar,
   SidebarContent,
@@ -20,14 +23,22 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarHeader,
+  SidebarFooter,
   useSidebar,
 } from "@/components/ui/sidebar";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+  DropdownMenuSeparator,
+} from "@/components/ui/dropdown-menu";
+import { Button } from "@/components/ui/button";
 
 const mainNav = [
   { title: "Visão Geral", url: "/super-admin", icon: LayoutDashboard },
   { title: "Entidades", url: "/super-admin/tenants", icon: Building2 },
   { title: "Utilizadores", url: "/super-admin/utilizadores", icon: Users },
-  { title: "Gestão de Entidades", url: "/super-admin/entidades", icon: Landmark },
 ];
 
 const systemNav = [
@@ -40,6 +51,18 @@ const systemNav = [
 export function SuperAdminSidebar() {
   const { state } = useSidebar();
   const collapsed = state === "collapsed";
+  const { logout, user, loginAs } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    logout();
+    navigate("/");
+  };
+
+  const switchToProfile = (profile: "admin" | "employee") => {
+    loginAs(profile);
+    navigate(profile === "admin" ? "/dashboard" : "/monitoramento");
+  };
 
   return (
     <Sidebar collapsible="icon">
@@ -50,12 +73,8 @@ export function SuperAdminSidebar() {
           </div>
           {!collapsed && (
             <div>
-              <span className="text-sm font-semibold text-sidebar-primary tracking-tight">
-                Sensurb
-              </span>
-              <span className="block text-[10px] text-sidebar-muted leading-none mt-0.5">
-                Super Admin
-              </span>
+              <span className="text-sm font-semibold text-sidebar-primary tracking-tight">Sensurb</span>
+              <span className="block text-[10px] text-sidebar-muted leading-none mt-0.5">Super Admin</span>
             </div>
           )}
         </div>
@@ -107,6 +126,46 @@ export function SuperAdminSidebar() {
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
+
+      <SidebarFooter className="border-t border-sidebar-border p-3 space-y-2">
+        {/* Profile Switcher */}
+        {!collapsed && (
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline" size="sm" className="w-full text-xs gap-1.5 h-8 justify-start">
+                <ArrowLeftRight className="h-3.5 w-3.5" /> Alternar Perfil
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="start" className="w-48">
+              <DropdownMenuItem onClick={() => switchToProfile("admin")} className="text-xs gap-2">
+                <Building2 className="h-3.5 w-3.5" /> Admin Empresa
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => switchToProfile("employee")} className="text-xs gap-2">
+                <Users className="h-3.5 w-3.5" /> Funcionário
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        )}
+
+        {!collapsed && user && (
+          <div className="flex items-center gap-2 px-1">
+            <div className="flex h-7 w-7 items-center justify-center rounded-full bg-primary/10 text-primary text-[10px] font-bold shrink-0">
+              SA
+            </div>
+            <div className="min-w-0">
+              <p className="text-[11px] font-medium text-sidebar-foreground truncate">{user.name}</p>
+              <p className="text-[9px] text-sidebar-muted truncate">{user.email}</p>
+            </div>
+          </div>
+        )}
+        <button
+          onClick={handleLogout}
+          className="flex items-center gap-2.5 w-full px-3 py-2 rounded-md text-sm text-sidebar-foreground hover:bg-destructive/10 hover:text-destructive transition-colors"
+        >
+          <LogOut className="h-4 w-4 shrink-0" />
+          {!collapsed && <span>Terminar Sessão</span>}
+        </button>
+      </SidebarFooter>
     </Sidebar>
   );
 }

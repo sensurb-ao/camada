@@ -6,6 +6,7 @@ interface AuthContextValue {
   role: UserRole | null;
   setRole: (role: UserRole) => void;
   login: (email: string, password: string) => void;
+  loginAs: (role: UserRole, email?: string) => void;
   logout: () => void;
   isAuthenticated: boolean;
 }
@@ -42,8 +43,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const login = useCallback(
     (email: string, _password: string) => {
       if (!role) return;
-
-      // Mock login — frontend only
       const profile: UserProfile = {
         id: crypto.randomUUID(),
         email,
@@ -53,6 +52,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     },
     [role],
   );
+
+  const loginAs = useCallback((targetRole: UserRole, email?: string) => {
+    setRoleState(targetRole);
+    const profile: UserProfile = {
+      id: crypto.randomUUID(),
+      email: email || `${targetRole}@sensurb.ao`,
+      ...roleProfiles[targetRole],
+    };
+    setUser(profile);
+  }, []);
 
   const logout = useCallback(() => {
     setUser(null);
@@ -66,6 +75,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         role,
         setRole,
         login,
+        loginAs,
         logout,
         isAuthenticated: !!user,
       }}

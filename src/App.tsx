@@ -25,6 +25,7 @@ import AdminConfiguracoes from "./pages/admin/Configuracoes";
 import AdminColaboradores from "./pages/admin/Colaboradores";
 import AdminPerformance from "./pages/admin/Performance";
 import AdminPagamento from "./pages/admin/Pagamento";
+import AdminNotificacoes from "./pages/admin/Notificacoes";
 
 // Employee layout + pages
 import EmployeeLayout from "./layouts/EmployeeLayout";
@@ -42,7 +43,6 @@ import AuditLogsPage from "./pages/super-admin/AuditLogs";
 import PlansPage from "./pages/super-admin/Plans";
 import SuperAdminSettings from "./pages/super-admin/Settings";
 import BillingPage from "./pages/super-admin/Billing";
-import EntitiesPage from "./pages/super-admin/Entities";
 
 const queryClient = new QueryClient();
 
@@ -67,7 +67,6 @@ const App = () => (
               <Route path="planos" element={<PlansPage />} />
               <Route path="configuracoes" element={<SuperAdminSettings />} />
               <Route path="cobranca" element={<BillingPage />} />
-              <Route path="entidades" element={<EntitiesPage />} />
             </Route>
 
             {/* Admin (Tenant / Empresa) — all under /dashboard/* */}
@@ -85,6 +84,7 @@ const App = () => (
               <Route path="configuracoes" element={<AdminConfiguracoes />} />
               <Route path="performance" element={<AdminPerformance />} />
               <Route path="pagamento" element={<AdminPagamento />} />
+              <Route path="notificacoes" element={<AdminNotificacoes />} />
             </Route>
 
             {/* Employee — all under /monitoramento/* */}
