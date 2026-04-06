@@ -1,5 +1,7 @@
-import { ActivitySquare, History, AlertTriangle, CalendarClock, RadioTower, Recycle } from "lucide-react";
+import { ActivitySquare, History, AlertTriangle, CalendarClock, RadioTower, Recycle, LogOut } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
+import { useAuth } from "@/contexts/AuthContext";
+import { useNavigate } from "react-router-dom";
 import {
   Sidebar,
   SidebarContent,
@@ -9,6 +11,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarHeader,
+  SidebarFooter,
   useSidebar,
 } from "@/components/ui/sidebar";
 
@@ -22,6 +25,13 @@ const navItems = [
 export function EmployeeSidebar() {
   const { state } = useSidebar();
   const collapsed = state === "collapsed";
+  const { logout, user } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    logout();
+    navigate("/");
+  };
 
   return (
     <Sidebar collapsible="icon">
@@ -76,6 +86,27 @@ export function EmployeeSidebar() {
           </div>
         )}
       </SidebarContent>
+
+      <SidebarFooter className="border-t border-sidebar-border p-3">
+        {!collapsed && user && (
+          <div className="flex items-center gap-2 mb-2 px-1">
+            <div className="flex h-7 w-7 items-center justify-center rounded-full bg-primary/10 text-primary text-[10px] font-bold shrink-0">
+              {user.name.split(" ").map(n => n[0]).join("").slice(0, 2)}
+            </div>
+            <div className="min-w-0">
+              <p className="text-[11px] font-medium text-sidebar-foreground truncate">{user.name}</p>
+              <p className="text-[9px] text-sidebar-muted truncate">{user.email}</p>
+            </div>
+          </div>
+        )}
+        <button
+          onClick={handleLogout}
+          className="flex items-center gap-2.5 w-full px-3 py-2 rounded-md text-sm text-sidebar-foreground hover:bg-destructive/10 hover:text-destructive transition-colors"
+        >
+          <LogOut className="h-4 w-4 shrink-0" />
+          {!collapsed && <span>Terminar Sessão</span>}
+        </button>
+      </SidebarFooter>
     </Sidebar>
   );
 }
