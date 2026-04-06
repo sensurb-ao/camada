@@ -1,45 +1,32 @@
 
-## Plano de Refatoração — Super Admin Dashboard
+## Plano de Implementação
 
-### 1. Corrigir conceito de Tenant
-- Tenant = empresa de recolha → gere credenciais dos seus colaboradores
-- Ajustar terminologia e fluxos nas páginas existentes
+### 1. FUNCIONÁRIO
+- Expandir funcionalidades (mais dados operacionais na dashboard)
+- Adicionar botão de logout
 
-### 2. Refatorar Configurações → "Centro de Comando de Identidade Corporativa"
-Página com navegação por tabs:
-- **Identidade Corporativa**: Branding/White-label, Perfil da Entidade, Customização de Fluxos
-- **Gestão de Acesso**: Geração de credenciais de primeiro acesso, Monitorização de ativação
-- **Parâmetros do Sistema**: Configurações globais, segurança, regras de negócio
-- **Integrações Externas**: Dashboard de integrações, Configuração de APIs
-- **Notificações e Alertas**: Centro de notificações, canais e destinatários
+### 2. ADMIN
+- Adicionar botão de logout (fora da topbar, na sidebar)
+- Criar página de Notificações completa (histórico de todas as notificações/alertas)
 
-### 3. Topbar fixa e alinhada
-- Tornar header sticky/fixed
-- Mover perfil/user e tema para posições adequadas
-- Alinhamento preciso com sidebar
-- Pesquisa global funcional
+### 3. SUPER ADMIN
+- **Entidades**: Ao criar tenant, gerar credenciais (senha automática); ver detalhes com opção de regenerar senha; monitorar status de pagamento
+- **Remover redundância**: Unificar "Entidades" e "Gestão de Entidades" num único fluxo
+- **Planos e Contratos**: Permitir edição, criação de novos planos e definição de directrizes
+- **Activar dropdown de notificações** na topbar
+- **Configurações**: Activar todas as funcionalidades existentes (Identidade, Acesso, Parâmetros, Integrações, Notificações)
+- **Cobrança**: Módulo de monitoramento de pagamentos dos tenants
+- **Navegação entre perfis**: Botões para alternar entre perfis na plataforma
 
-### 4. Breadcrumbs em todas as páginas Super Admin
-- Componente de breadcrumb reutilizável
-- Hierarquia: Super Admin > Página atual
-
-### 5. Gestão de Entidades (RF1, RF2, RF3)
-- CRUD completo de entidades subsidiárias
-- Atribuição de Super Admins a entidades
-- Interface de Delegação de Autoridade (DoA)
-
-### 6. Módulo de Cobrança
-- Secção dedicada na sidebar
-- Gestão de planos dos tenants
-- Status de pagamento, upgrade/downgrade
-
-### Ficheiros a criar/editar:
-- `src/pages/super-admin/Settings.tsx` — reescrita completa
-- `src/pages/super-admin/Billing.tsx` — novo
-- `src/pages/super-admin/Entities.tsx` — novo
-- `src/components/super-admin/SuperAdminHeader.tsx` — refatorar topbar
-- `src/components/super-admin/SuperAdminSidebar.tsx` — adicionar novos itens
-- `src/components/super-admin/SuperAdminBreadcrumb.tsx` — novo
-- `src/layouts/SuperAdminLayout.tsx` — integrar breadcrumbs, header fixo
-- `src/App.tsx` — novas rotas
-- Páginas existentes do Super Admin — adicionar breadcrumbs
+### Ficheiros a modificar/criar:
+- `src/pages/employee/Dashboard.tsx` - expandir
+- `src/components/employee/EmployeeSidebar.tsx` - logout
+- `src/components/AppSidebar.tsx` - logout no Admin
+- `src/pages/admin/Notificacoes.tsx` - nova página
+- `src/pages/super-admin/Entities.tsx` - refatorar com credenciais
+- `src/pages/super-admin/Plans.tsx` - CRUD de planos
+- `src/pages/super-admin/Settings.tsx` - activar funcionalidades
+- `src/pages/super-admin/Billing.tsx` - módulo de cobrança
+- `src/components/super-admin/SuperAdminSidebar.tsx` - navegação entre perfis
+- `src/components/super-admin/SuperAdminHeader.tsx` - dropdown notificações
+- `src/App.tsx` - novas rotas
