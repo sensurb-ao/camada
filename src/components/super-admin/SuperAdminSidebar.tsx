@@ -51,7 +51,7 @@ const systemNav = [
 export function SuperAdminSidebar() {
   const { state } = useSidebar();
   const collapsed = state === "collapsed";
-  const { logout, user, setRole } = useAuth();
+  const { logout, user, loginAs } = useAuth();
   const navigate = useNavigate();
 
   const handleLogout = () => {
@@ -60,10 +60,7 @@ export function SuperAdminSidebar() {
   };
 
   const switchToProfile = (profile: "admin" | "employee") => {
-    setRole(profile);
-    // Simulate login for the selected profile
-    const mockEmail = profile === "admin" ? "admin@empresa.ao" : "func@empresa.ao";
-    // We need to use the login function from auth
+    loginAs(profile);
     navigate(profile === "admin" ? "/dashboard" : "/monitoramento");
   };
 
