@@ -91,6 +91,26 @@ export default function SuperAdminSettings() {
   const [newCredOpen, setNewCredOpen] = useState(false);
   const [showApiKey, setShowApiKey] = useState(false);
 
+  // Identity form state
+  const [brandColors, setBrandColors] = useState({ primary: "#10B981", secondary: "#1E293B" });
+  const [entityProfile, setEntityProfile] = useState({
+    name: "Sensurb Angola, SA",
+    nif: "5417892301",
+    address: "Rua da Missão, 123 — Luanda",
+    phone: "+244 923 456 789",
+    email: "info@sensurb.ao",
+    description: "Plataforma líder de gestão inteligente de resíduos sólidos em Angola.",
+    facebook: "",
+    linkedin: "",
+  });
+  const [customTerms, setCustomTerms] = useState({ contentor: "Contentor", rota: "Rota de Recolha", equipa: "Equipa de Campo" });
+  const [savedFeedback, setSavedFeedback] = useState("");
+
+  const handleSave = (section: string) => {
+    setSavedFeedback(section);
+    setTimeout(() => setSavedFeedback(""), 2000);
+  };
+
   return (
     <div className="space-y-5">
       <div>
@@ -159,15 +179,15 @@ export default function SuperAdminSettings() {
                   <div className="space-y-2">
                     <Label className="text-xs">Cor Primária</Label>
                     <div className="flex items-center gap-2">
-                      <div className="h-8 w-8 rounded-md bg-primary border border-border" />
-                      <Input defaultValue="#10B981" className="h-8 text-xs flex-1" />
+                      <div className="h-8 w-8 rounded-md border border-border" style={{ backgroundColor: brandColors.primary }} />
+                      <Input value={brandColors.primary} onChange={(e) => setBrandColors(p => ({ ...p, primary: e.target.value }))} className="h-8 text-xs flex-1" />
                     </div>
                   </div>
                   <div className="space-y-2">
                     <Label className="text-xs">Cor Secundária</Label>
                     <div className="flex items-center gap-2">
-                      <div className="h-8 w-8 rounded-md bg-accent border border-border" />
-                      <Input defaultValue="#1E293B" className="h-8 text-xs flex-1" />
+                      <div className="h-8 w-8 rounded-md border border-border" style={{ backgroundColor: brandColors.secondary }} />
+                      <Input value={brandColors.secondary} onChange={(e) => setBrandColors(p => ({ ...p, secondary: e.target.value }))} className="h-8 text-xs flex-1" />
                     </div>
                   </div>
                 </div>
@@ -180,8 +200,8 @@ export default function SuperAdminSettings() {
                     </div>
                   </div>
                 </div>
-                <Button size="sm" className="text-xs h-8 w-full">
-                  <Save className="h-3 w-3 mr-1" /> Guardar Branding
+                <Button size="sm" className="text-xs h-8 w-full" onClick={() => handleSave("branding")}>
+                  <Save className="h-3 w-3 mr-1" /> {savedFeedback === "branding" ? "✓ Guardado!" : "Guardar Branding"}
                 </Button>
               </CardContent>
             </Card>
