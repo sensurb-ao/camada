@@ -1,14 +1,22 @@
 import { useState } from "react";
-import { Users, TrendingUp, TrendingDown, Minus, Plus, Edit, Trash2, Eye, UserPlus } from "lucide-react";
+import { Users, TrendingUp, TrendingDown, Minus, Plus, Edit, Trash2, Eye, UserPlus, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogDescription } from "@/components/ui/dialog";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
+
+interface Member {
+  id: string;
+  nome: string;
+  cargo: string;
+}
 
 interface Team {
   name: string;
-  members: number;
+  members: Member[];
   routes: number;
   avgTime: string;
   efficiency: number;
@@ -17,12 +25,22 @@ interface Team {
   leader: string;
 }
 
+const colaboradoresDisponiveis: Member[] = [
+  { id: "C-001", nome: "João Mendes", cargo: "Motorista" },
+  { id: "C-002", nome: "Maria Silva", cargo: "Operador de Campo" },
+  { id: "C-003", nome: "Carlos Neto", cargo: "Supervisor" },
+  { id: "C-004", nome: "Ana Ferreira", cargo: "Operador de Campo" },
+  { id: "C-005", nome: "Pedro Santos", cargo: "Motorista" },
+  { id: "C-006", nome: "Luísa Mendes", cargo: "Motorista" },
+  { id: "C-007", nome: "Rui Almeida", cargo: "Operador de Campo" },
+  { id: "C-008", nome: "Sofia Costa", cargo: "Operador de Campo" },
+];
+
 const initialTeams: Team[] = [
-  { name: "Equipa Alpha", members: 6, routes: 6, avgTime: "1h 12m", efficiency: 94, delays: 0, trend: "up", leader: "João Silva" },
-  { name: "Equipa Bravo", members: 5, routes: 5, avgTime: "1h 28m", efficiency: 87, delays: 1, trend: "stable", leader: "Maria Santos" },
-  { name: "Equipa Charlie", members: 5, routes: 4, avgTime: "1h 45m", efficiency: 72, delays: 3, trend: "down", leader: "Pedro Costa" },
-  { name: "Equipa Delta", members: 6, routes: 5, avgTime: "1h 18m", efficiency: 91, delays: 0, trend: "up", leader: "Ana Mendes" },
-  { name: "Equipa Echo", members: 4, routes: 3, avgTime: "1h 52m", efficiency: 68, delays: 2, trend: "down", leader: "Carlos Neto" },
+  { name: "Equipa Alpha", members: [colaboradoresDisponiveis[0], colaboradoresDisponiveis[1], colaboradoresDisponiveis[2]], routes: 6, avgTime: "1h 12m", efficiency: 94, delays: 0, trend: "up", leader: "João Silva" },
+  { name: "Equipa Bravo", members: [colaboradoresDisponiveis[3], colaboradoresDisponiveis[4]], routes: 5, avgTime: "1h 28m", efficiency: 87, delays: 1, trend: "stable", leader: "Maria Santos" },
+  { name: "Equipa Charlie", members: [colaboradoresDisponiveis[5], colaboradoresDisponiveis[6]], routes: 4, avgTime: "1h 45m", efficiency: 72, delays: 3, trend: "down", leader: "Pedro Costa" },
+  { name: "Equipa Delta", members: [colaboradoresDisponiveis[7]], routes: 5, avgTime: "1h 18m", efficiency: 91, delays: 0, trend: "up", leader: "Ana Mendes" },
 ];
 
 const trendIcons: Record<string, React.ReactNode> = {
@@ -39,8 +57,10 @@ export default function EquipasPage() {
   const [showCreate, setShowCreate] = useState(false);
   const [showEdit, setShowEdit] = useState(false);
   const [showDetail, setShowDetail] = useState(false);
+  const [showAddMember, setShowAddMember] = useState(false);
   const [selected, setSelected] = useState<Team | null>(null);
-  const [form, setForm] = useState({ name: "", leader: "", members: "4" });
+  const [form, setForm] = useState({ name: "", leader: "" });
+  const [selectedMember, setSelectedMember] = useState("");
   const { toast } = useToast();
 
   const handleCreate = () => {
@@ -48,7 +68,7 @@ export default function EquipasPage() {
     const nova: Team = {
       name: form.name,
       leader: form.leader,
-      members: parseInt(form.members) || 4,
+      members: [],
       routes: 0,
       avgTime: "—",
       efficiency: 0,
@@ -57,13 +77,13 @@ export default function EquipasPage() {
     };
     setTeams(prev => [...prev, nova]);
     setShowCreate(false);
-    setForm({ name: "", leader: "", members: "4" });
+    setForm({ name: "", leader: "" });
     toast({ title: "Equipa criada com sucesso" });
   };
 
   const handleEdit = () => {
     if (!selected) return;
-    setTeams(prev => prev.map(t => t.name === selected.name ? { ...t, name: form.name || t.name, leader: form.leader || t.leader, members: parseInt(form.members) || t.members } : t));
+    setTeams(prev => prev.map(t => t.name === selected.name ? { ...t, name: form.name || t.name, leader: form.leader || t.leader } : t));
     setShowEdit(false);
     toast({ title: "Equipa atualizada" });
   };
@@ -75,8 +95,30 @@ export default function EquipasPage() {
 
   const openEdit = (t: Team) => {
     setSelected(t);
-    setForm({ name: t.name, leader: t.leader, members: String(t.members) });
+    setForm({ name: t.name, leader: t.leader });
     setShowEdit(true);
+  };
+
+  const getAvailableMembers = (team: Team) => {
+    const assignedIds = new Set(teams.flatMap(t => t.members.map(m => m.id)));
+    const teamMemberIds = new Set(team.members.map(m => m.id));
+    return colaboradoresDisponiveis.filter(c => !assignedIds.has(c.id) || teamMemberIds.has(c.id));
+  };
+
+  const handleAddMember = () => {
+    if (!selected || !selectedMember) return;
+    const member = colaboradoresDisponiveis.find(c => c.id === selectedMember);
+    if (!member) return;
+    setTeams(prev => prev.map(t => t.name === selected.name ? { ...t, members: [...t.members, member] } : t));
+    setSelected(prev => prev ? { ...prev, members: [...prev.members, member] } : prev);
+    setSelectedMember("");
+    toast({ title: `${member.nome} adicionado à equipa` });
+  };
+
+  const handleRemoveMember = (teamName: string, memberId: string) => {
+    setTeams(prev => prev.map(t => t.name === teamName ? { ...t, members: t.members.filter(m => m.id !== memberId) } : t));
+    setSelected(prev => prev ? { ...prev, members: prev.members.filter(m => m.id !== memberId) } : prev);
+    toast({ title: "Membro removido da equipa" });
   };
 
   return (
@@ -90,12 +132,11 @@ export default function EquipasPage() {
           <DialogContent>
             <DialogHeader>
               <DialogTitle>Criar Nova Equipa</DialogTitle>
-              <DialogDescription>Defina o nome, líder e número de membros.</DialogDescription>
+              <DialogDescription>Defina o nome e líder. Adicione membros depois.</DialogDescription>
             </DialogHeader>
             <div className="grid gap-4 py-2">
               <div className="grid gap-2"><Label>Nome da Equipa</Label><Input placeholder="Equipa Foxtrot" value={form.name} onChange={e => setForm(p => ({ ...p, name: e.target.value }))} /></div>
               <div className="grid gap-2"><Label>Líder</Label><Input placeholder="Nome do líder" value={form.leader} onChange={e => setForm(p => ({ ...p, leader: e.target.value }))} /></div>
-              <div className="grid gap-2"><Label>Nº de Membros</Label><Input type="number" value={form.members} onChange={e => setForm(p => ({ ...p, members: e.target.value }))} /></div>
               <Button onClick={handleCreate} className="mt-2">Criar Equipa</Button>
             </div>
           </DialogContent>
@@ -121,7 +162,7 @@ export default function EquipasPage() {
               </div>
             </div>
             <div className="space-y-2 text-xs">
-              <div className="flex justify-between text-muted-foreground"><span>Membros</span><span className="text-foreground font-medium">{t.members}</span></div>
+              <div className="flex justify-between text-muted-foreground"><span>Membros</span><span className="text-foreground font-medium">{t.members.length}</span></div>
               <div className="flex justify-between text-muted-foreground"><span>Rotas Hoje</span><span className="text-foreground font-medium">{t.routes}</span></div>
               <div className="flex justify-between text-muted-foreground"><span>Tempo Médio</span><span className="text-foreground font-medium">{t.avgTime}</span></div>
               <div className="flex justify-between text-muted-foreground"><span>Atrasos</span><span className={t.delays > 0 ? "text-destructive font-medium" : "text-success font-medium"}>{t.delays}</span></div>
@@ -132,41 +173,135 @@ export default function EquipasPage() {
                   <span className={`font-semibold ${effColor(t.efficiency)}`}>{t.efficiency}%</span>
                 </div>
               </div>
+              {/* Members preview */}
+              <div className="pt-2 border-t border-border/50 flex items-center justify-between">
+                <div className="flex -space-x-1.5">
+                  {t.members.slice(0, 4).map(m => (
+                    <div key={m.id} className="flex h-6 w-6 items-center justify-center rounded-full bg-primary/10 text-primary text-[8px] font-bold border-2 border-card">
+                      {m.nome.split(" ").map(n => n[0]).join("").slice(0, 2)}
+                    </div>
+                  ))}
+                  {t.members.length > 4 && <div className="flex h-6 w-6 items-center justify-center rounded-full bg-muted text-muted-foreground text-[8px] font-bold border-2 border-card">+{t.members.length - 4}</div>}
+                </div>
+                <Button variant="outline" size="sm" className="h-6 text-[10px] gap-1 px-2" onClick={() => { setSelected(t); setShowAddMember(true); }}>
+                  <UserPlus className="h-3 w-3" /> Adicionar
+                </Button>
+              </div>
             </div>
           </div>
         ))}
       </div>
 
+      {/* Detail dialog */}
       <Dialog open={showDetail} onOpenChange={setShowDetail}>
-        <DialogContent>
-          <DialogHeader><DialogTitle>{selected?.name}</DialogTitle><DialogDescription>Detalhes da equipa.</DialogDescription></DialogHeader>
+        <DialogContent className="max-w-lg">
+          <DialogHeader><DialogTitle>{selected?.name}</DialogTitle><DialogDescription>Detalhes da equipa e membros.</DialogDescription></DialogHeader>
           {selected && (
-            <div className="space-y-3 text-sm">
-              {[
-                { l: "Líder", v: selected.leader },
-                { l: "Membros", v: String(selected.members) },
-                { l: "Rotas Hoje", v: String(selected.routes) },
-                { l: "Tempo Médio", v: selected.avgTime },
-                { l: "Atrasos", v: String(selected.delays) },
-                { l: "Eficiência", v: `${selected.efficiency}%` },
-              ].map(i => (
-                <div key={i.l} className="flex justify-between border-b border-border pb-2">
-                  <span className="text-muted-foreground">{i.l}</span>
-                  <span className="text-foreground font-medium">{i.v}</span>
+            <div className="space-y-4">
+              <div className="space-y-2 text-sm">
+                {[
+                  { l: "Líder", v: selected.leader },
+                  { l: "Rotas Hoje", v: String(selected.routes) },
+                  { l: "Tempo Médio", v: selected.avgTime },
+                  { l: "Atrasos", v: String(selected.delays) },
+                  { l: "Eficiência", v: `${selected.efficiency}%` },
+                ].map(i => (
+                  <div key={i.l} className="flex justify-between border-b border-border pb-2">
+                    <span className="text-muted-foreground">{i.l}</span>
+                    <span className="text-foreground font-medium">{i.v}</span>
+                  </div>
+                ))}
+              </div>
+              <div>
+                <div className="flex items-center justify-between mb-2">
+                  <h3 className="text-sm font-semibold text-foreground">Membros ({selected.members.length})</h3>
+                  <Button variant="outline" size="sm" className="h-7 text-xs gap-1" onClick={() => { setShowDetail(false); setShowAddMember(true); }}>
+                    <UserPlus className="h-3 w-3" /> Adicionar
+                  </Button>
                 </div>
-              ))}
+                <div className="space-y-1.5">
+                  {selected.members.map(m => (
+                    <div key={m.id} className="flex items-center justify-between p-2 rounded-md border border-border text-xs">
+                      <div className="flex items-center gap-2">
+                        <div className="flex h-6 w-6 items-center justify-center rounded-full bg-primary/10 text-primary text-[8px] font-bold">
+                          {m.nome.split(" ").map(n => n[0]).join("").slice(0, 2)}
+                        </div>
+                        <div>
+                          <span className="font-medium text-foreground">{m.nome}</span>
+                          <span className="block text-[10px] text-muted-foreground">{m.cargo}</span>
+                        </div>
+                      </div>
+                      <Button variant="ghost" size="sm" className="h-6 w-6 p-0 text-destructive" onClick={() => handleRemoveMember(selected.name, m.id)}>
+                        <X className="h-3 w-3" />
+                      </Button>
+                    </div>
+                  ))}
+                  {selected.members.length === 0 && <p className="text-xs text-muted-foreground text-center py-2">Nenhum membro atribuído</p>}
+                </div>
+              </div>
             </div>
           )}
         </DialogContent>
       </Dialog>
 
+      {/* Add Member dialog */}
+      <Dialog open={showAddMember} onOpenChange={setShowAddMember}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Adicionar Membro — {selected?.name}</DialogTitle>
+            <DialogDescription>Selecione um colaborador da empresa para adicionar à equipa.</DialogDescription>
+          </DialogHeader>
+          {selected && (
+            <div className="space-y-4 py-2">
+              <div className="space-y-2">
+                <Label>Colaborador</Label>
+                <Select value={selectedMember} onValueChange={setSelectedMember}>
+                  <SelectTrigger><SelectValue placeholder="Selecionar colaborador" /></SelectTrigger>
+                  <SelectContent>
+                    {getAvailableMembers(selected)
+                      .filter(c => !selected.members.some(m => m.id === c.id))
+                      .map(c => (
+                        <SelectItem key={c.id} value={c.id}>{c.nome} — {c.cargo}</SelectItem>
+                      ))}
+                  </SelectContent>
+                </Select>
+              </div>
+              <Button onClick={handleAddMember} disabled={!selectedMember} className="w-full gap-1.5">
+                <UserPlus className="h-3.5 w-3.5" /> Adicionar à Equipa
+              </Button>
+
+              {/* Current members */}
+              <div className="border-t border-border pt-3">
+                <h4 className="text-xs font-semibold text-muted-foreground mb-2">Membros atuais</h4>
+                <div className="space-y-1.5">
+                  {selected.members.map(m => (
+                    <div key={m.id} className="flex items-center justify-between p-2 rounded-md border border-border/50 text-xs">
+                      <div className="flex items-center gap-2">
+                        <div className="flex h-6 w-6 items-center justify-center rounded-full bg-primary/10 text-primary text-[8px] font-bold">
+                          {m.nome.split(" ").map(n => n[0]).join("").slice(0, 2)}
+                        </div>
+                        <span className="text-foreground">{m.nome}</span>
+                        <Badge variant="secondary" className="text-[9px]">{m.cargo}</Badge>
+                      </div>
+                      <Button variant="ghost" size="sm" className="h-6 w-6 p-0 text-destructive" onClick={() => handleRemoveMember(selected.name, m.id)}>
+                        <X className="h-3 w-3" />
+                      </Button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+
+      {/* Edit dialog */}
       <Dialog open={showEdit} onOpenChange={setShowEdit}>
         <DialogContent>
           <DialogHeader><DialogTitle>Editar — {selected?.name}</DialogTitle><DialogDescription>Atualize os dados da equipa.</DialogDescription></DialogHeader>
           <div className="grid gap-4 py-2">
             <div className="grid gap-2"><Label>Nome</Label><Input value={form.name} onChange={e => setForm(p => ({ ...p, name: e.target.value }))} /></div>
             <div className="grid gap-2"><Label>Líder</Label><Input value={form.leader} onChange={e => setForm(p => ({ ...p, leader: e.target.value }))} /></div>
-            <div className="grid gap-2"><Label>Membros</Label><Input type="number" value={form.members} onChange={e => setForm(p => ({ ...p, members: e.target.value }))} /></div>
             <Button onClick={handleEdit} className="mt-2">Guardar</Button>
           </div>
         </DialogContent>
