@@ -91,6 +91,26 @@ export default function SuperAdminSettings() {
   const [newCredOpen, setNewCredOpen] = useState(false);
   const [showApiKey, setShowApiKey] = useState(false);
 
+  // Identity form state
+  const [brandColors, setBrandColors] = useState({ primary: "#10B981", secondary: "#1E293B" });
+  const [entityProfile, setEntityProfile] = useState({
+    name: "Sensurb Angola, SA",
+    nif: "5417892301",
+    address: "Rua da Missão, 123 — Luanda",
+    phone: "+244 923 456 789",
+    email: "info@sensurb.ao",
+    description: "Plataforma líder de gestão inteligente de resíduos sólidos em Angola.",
+    facebook: "",
+    linkedin: "",
+  });
+  const [customTerms, setCustomTerms] = useState({ contentor: "Contentor", rota: "Rota de Recolha", equipa: "Equipa de Campo" });
+  const [savedFeedback, setSavedFeedback] = useState("");
+
+  const handleSave = (section: string) => {
+    setSavedFeedback(section);
+    setTimeout(() => setSavedFeedback(""), 2000);
+  };
+
   return (
     <div className="space-y-5">
       <div>
@@ -159,15 +179,15 @@ export default function SuperAdminSettings() {
                   <div className="space-y-2">
                     <Label className="text-xs">Cor Primária</Label>
                     <div className="flex items-center gap-2">
-                      <div className="h-8 w-8 rounded-md bg-primary border border-border" />
-                      <Input defaultValue="#10B981" className="h-8 text-xs flex-1" />
+                      <div className="h-8 w-8 rounded-md border border-border" style={{ backgroundColor: brandColors.primary }} />
+                      <Input value={brandColors.primary} onChange={(e) => setBrandColors(p => ({ ...p, primary: e.target.value }))} className="h-8 text-xs flex-1" />
                     </div>
                   </div>
                   <div className="space-y-2">
                     <Label className="text-xs">Cor Secundária</Label>
                     <div className="flex items-center gap-2">
-                      <div className="h-8 w-8 rounded-md bg-accent border border-border" />
-                      <Input defaultValue="#1E293B" className="h-8 text-xs flex-1" />
+                      <div className="h-8 w-8 rounded-md border border-border" style={{ backgroundColor: brandColors.secondary }} />
+                      <Input value={brandColors.secondary} onChange={(e) => setBrandColors(p => ({ ...p, secondary: e.target.value }))} className="h-8 text-xs flex-1" />
                     </div>
                   </div>
                 </div>
@@ -180,8 +200,8 @@ export default function SuperAdminSettings() {
                     </div>
                   </div>
                 </div>
-                <Button size="sm" className="text-xs h-8 w-full">
-                  <Save className="h-3 w-3 mr-1" /> Guardar Branding
+                <Button size="sm" className="text-xs h-8 w-full" onClick={() => handleSave("branding")}>
+                  <Save className="h-3 w-3 mr-1" /> {savedFeedback === "branding" ? "✓ Guardado!" : "Guardar Branding"}
                 </Button>
               </CardContent>
             </Card>
@@ -199,47 +219,48 @@ export default function SuperAdminSettings() {
                 <div className="grid grid-cols-2 gap-3">
                   <div className="space-y-1.5">
                     <Label className="text-xs">Nome da Entidade</Label>
-                    <Input defaultValue="Sensurb Angola, SA" className="h-8 text-xs" />
+                    <Input value={entityProfile.name} onChange={(e) => setEntityProfile(p => ({ ...p, name: e.target.value }))} className="h-8 text-xs" />
                   </div>
                   <div className="space-y-1.5">
                     <Label className="text-xs">NIF</Label>
-                    <Input defaultValue="5417892301" className="h-8 text-xs" />
+                    <Input value={entityProfile.nif} onChange={(e) => setEntityProfile(p => ({ ...p, nif: e.target.value }))} className="h-8 text-xs" />
                   </div>
                 </div>
                 <div className="space-y-1.5">
                   <Label className="text-xs">Endereço</Label>
-                  <Input defaultValue="Rua da Missão, 123 — Luanda" className="h-8 text-xs" />
+                  <Input value={entityProfile.address} onChange={(e) => setEntityProfile(p => ({ ...p, address: e.target.value }))} className="h-8 text-xs" />
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div className="space-y-1.5">
                     <Label className="text-xs">Telefone</Label>
-                    <Input defaultValue="+244 923 456 789" className="h-8 text-xs" />
+                    <Input value={entityProfile.phone} onChange={(e) => setEntityProfile(p => ({ ...p, phone: e.target.value }))} className="h-8 text-xs" />
                   </div>
                   <div className="space-y-1.5">
                     <Label className="text-xs">Email Institucional</Label>
-                    <Input defaultValue="info@sensurb.ao" className="h-8 text-xs" />
+                    <Input value={entityProfile.email} onChange={(e) => setEntityProfile(p => ({ ...p, email: e.target.value }))} className="h-8 text-xs" />
                   </div>
                 </div>
                 <div className="space-y-1.5">
                   <Label className="text-xs">Descrição Institucional</Label>
                   <textarea
                     rows={2}
-                    defaultValue="Plataforma líder de gestão inteligente de resíduos sólidos em Angola."
+                    value={entityProfile.description}
+                    onChange={(e) => setEntityProfile(p => ({ ...p, description: e.target.value }))}
                     className="w-full rounded-md border border-input bg-background px-3 py-2 text-xs placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring resize-none"
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div className="space-y-1.5">
                     <Label className="text-xs flex items-center gap-1"><Facebook className="h-3 w-3" /> Facebook</Label>
-                    <Input placeholder="https://facebook.com/..." className="h-8 text-xs" />
+                    <Input value={entityProfile.facebook} onChange={(e) => setEntityProfile(p => ({ ...p, facebook: e.target.value }))} placeholder="https://facebook.com/..." className="h-8 text-xs" />
                   </div>
                   <div className="space-y-1.5">
                     <Label className="text-xs flex items-center gap-1"><Linkedin className="h-3 w-3" /> LinkedIn</Label>
-                    <Input placeholder="https://linkedin.com/..." className="h-8 text-xs" />
+                    <Input value={entityProfile.linkedin} onChange={(e) => setEntityProfile(p => ({ ...p, linkedin: e.target.value }))} placeholder="https://linkedin.com/..." className="h-8 text-xs" />
                   </div>
                 </div>
-                <Button size="sm" className="text-xs h-8 w-full">
-                  <Save className="h-3 w-3 mr-1" /> Guardar Perfil
+                <Button size="sm" className="text-xs h-8 w-full" onClick={() => handleSave("perfil")}>
+                  <Save className="h-3 w-3 mr-1" /> {savedFeedback === "perfil" ? "✓ Guardado!" : "Guardar Perfil"}
                 </Button>
               </CardContent>
             </Card>
@@ -258,15 +279,15 @@ export default function SuperAdminSettings() {
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
                 <div className="space-y-1.5">
                   <Label className="text-xs">Termo para "Contentor"</Label>
-                  <Input defaultValue="Contentor" className="h-8 text-xs" />
+                  <Input value={customTerms.contentor} onChange={(e) => setCustomTerms(p => ({ ...p, contentor: e.target.value }))} className="h-8 text-xs" />
                 </div>
                 <div className="space-y-1.5">
                   <Label className="text-xs">Termo para "Rota de Recolha"</Label>
-                  <Input defaultValue="Rota de Recolha" className="h-8 text-xs" />
+                  <Input value={customTerms.rota} onChange={(e) => setCustomTerms(p => ({ ...p, rota: e.target.value }))} className="h-8 text-xs" />
                 </div>
                 <div className="space-y-1.5">
                   <Label className="text-xs">Termo para "Equipa de Campo"</Label>
-                  <Input defaultValue="Equipa de Campo" className="h-8 text-xs" />
+                  <Input value={customTerms.equipa} onChange={(e) => setCustomTerms(p => ({ ...p, equipa: e.target.value }))} className="h-8 text-xs" />
                 </div>
               </div>
               <div className="mt-4 flex items-center justify-between p-3 rounded-lg bg-muted/30 border border-border/50">
@@ -278,6 +299,9 @@ export default function SuperAdminSettings() {
                   <Plus className="h-3 w-3 mr-1" /> Adicionar Campo
                 </Button>
               </div>
+              <Button size="sm" className="text-xs h-8 w-full mt-4" onClick={() => handleSave("termos")}>
+                <Save className="h-3 w-3 mr-1" /> {savedFeedback === "termos" ? "✓ Guardado!" : "Guardar Customização"}
+              </Button>
             </CardContent>
           </Card>
         </TabsContent>

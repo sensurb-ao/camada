@@ -33,6 +33,9 @@ import EmployeeDashboard from "./pages/employee/Dashboard";
 import EmployeeHistorico from "./pages/employee/Historico";
 import EmployeeIncidentes from "./pages/employee/Incidentes";
 import EmployeeTurnos from "./pages/employee/Turnos";
+import EmployeeMapaContentores from "./pages/employee/MapaContentores";
+import EmployeeChecklist from "./pages/employee/Checklist";
+import EmployeePerfil from "./pages/employee/Perfil";
 
 // Super Admin layout + pages
 import SuperAdminLayout from "./layouts/SuperAdminLayout";
@@ -90,9 +93,12 @@ const App = () => (
             {/* Employee — all under /monitoramento/* */}
             <Route path="/monitoramento" element={<EmployeeLayout />}>
               <Route index element={<EmployeeDashboard />} />
+              <Route path="mapa" element={<EmployeeMapaContentores />} />
+              <Route path="checklist" element={<EmployeeChecklist />} />
               <Route path="historico" element={<EmployeeHistorico />} />
               <Route path="incidentes" element={<EmployeeIncidentes />} />
               <Route path="turnos" element={<EmployeeTurnos />} />
+              <Route path="perfil" element={<EmployeePerfil />} />
             </Route>
 
             <Route path="*" element={<NotFound />} />

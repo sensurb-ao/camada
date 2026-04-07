@@ -14,10 +14,20 @@ import {
   CreditCard,
   Bell,
   LogOut,
+  ArrowLeftRight,
+  Building2,
+  Shield,
 } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useAuth } from "@/contexts/AuthContext";
 import { useNavigate } from "react-router-dom";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Button } from "@/components/ui/button";
 import {
   Sidebar,
   SidebarContent,
@@ -55,12 +65,17 @@ const gestao = [
 export function AppSidebar() {
   const { state } = useSidebar();
   const collapsed = state === "collapsed";
-  const { logout, user } = useAuth();
+  const { logout, user, loginAs } = useAuth();
   const navigate = useNavigate();
 
   const handleLogout = () => {
     logout();
     navigate("/");
+  };
+
+  const switchToProfile = (profile: "super_admin" | "employee") => {
+    loginAs(profile);
+    navigate(profile === "super_admin" ? "/super-admin" : "/monitoramento");
   };
 
   const renderGroup = (items: typeof operacoes, label: string) => (
@@ -109,7 +124,24 @@ export function AppSidebar() {
         {renderGroup(gestao, "Gestão")}
       </SidebarContent>
 
-      <SidebarFooter className="border-t border-sidebar-border p-3">
+      <SidebarFooter className="border-t border-sidebar-border p-3 space-y-2">
+        {!collapsed && (
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline" size="sm" className="w-full text-xs gap-1.5 h-8 justify-start">
+                <ArrowLeftRight className="h-3.5 w-3.5" /> Alternar Perfil
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="start" className="w-48">
+              <DropdownMenuItem onClick={() => switchToProfile("super_admin")} className="text-xs gap-2">
+                <Shield className="h-3.5 w-3.5" /> Super Admin
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => switchToProfile("employee")} className="text-xs gap-2">
+                <Users className="h-3.5 w-3.5" /> Funcionário
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        )}
         {!collapsed && user && (
           <div className="flex items-center gap-2 mb-2 px-1">
             <div className="flex h-7 w-7 items-center justify-center rounded-full bg-primary/10 text-primary text-[10px] font-bold shrink-0">
