@@ -279,15 +279,15 @@ export default function SuperAdminSettings() {
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
                 <div className="space-y-1.5">
                   <Label className="text-xs">Termo para "Contentor"</Label>
-                  <Input defaultValue="Contentor" className="h-8 text-xs" />
+                  <Input value={customTerms.contentor} onChange={(e) => setCustomTerms(p => ({ ...p, contentor: e.target.value }))} className="h-8 text-xs" />
                 </div>
                 <div className="space-y-1.5">
                   <Label className="text-xs">Termo para "Rota de Recolha"</Label>
-                  <Input defaultValue="Rota de Recolha" className="h-8 text-xs" />
+                  <Input value={customTerms.rota} onChange={(e) => setCustomTerms(p => ({ ...p, rota: e.target.value }))} className="h-8 text-xs" />
                 </div>
                 <div className="space-y-1.5">
                   <Label className="text-xs">Termo para "Equipa de Campo"</Label>
-                  <Input defaultValue="Equipa de Campo" className="h-8 text-xs" />
+                  <Input value={customTerms.equipa} onChange={(e) => setCustomTerms(p => ({ ...p, equipa: e.target.value }))} className="h-8 text-xs" />
                 </div>
               </div>
               <div className="mt-4 flex items-center justify-between p-3 rounded-lg bg-muted/30 border border-border/50">
@@ -299,6 +299,9 @@ export default function SuperAdminSettings() {
                   <Plus className="h-3 w-3 mr-1" /> Adicionar Campo
                 </Button>
               </div>
+              <Button size="sm" className="text-xs h-8 w-full mt-4" onClick={() => handleSave("termos")}>
+                <Save className="h-3 w-3 mr-1" /> {savedFeedback === "termos" ? "✓ Guardado!" : "Guardar Customização"}
+              </Button>
             </CardContent>
           </Card>
         </TabsContent>
