@@ -40,7 +40,7 @@ const billingStats = [
 const tenantBilling = [
   { id: "b1", tenant: "LuandaLimpa, Lda.", plan: "Empresarial", amount: "750.000 AOA", status: "pago", dueDate: "2025-04-01", lastPayment: "2025-03-28" },
   { id: "b2", tenant: "EcoRecolha Angola", plan: "Profissional", amount: "450.000 AOA", status: "pago", dueDate: "2025-04-05", lastPayment: "2025-03-30" },
-  { id: "b3", tenant: "CleanCity Benguela", plan: "Base", amount: "200.000 AOA", status: "pendente", dueDate: "2025-04-01", lastPayment: "—" },
+  { id: "b3", tenant: "CleanCity Benguela", plan: "Base", amount: "200.000 AOA", status: "pendente", dueDate: "2025-04-01", lastPayment: "-" },
   { id: "b4", tenant: "VerdeAngola, SA", plan: "Profissional", amount: "450.000 AOA", status: "vencido", dueDate: "2025-03-15", lastPayment: "2025-02-15" },
   { id: "b5", tenant: "WasteControl Lobito", plan: "Empresarial", amount: "750.000 AOA", status: "pago", dueDate: "2025-04-10", lastPayment: "2025-03-25" },
   { id: "b6", tenant: "RecolhaPro Cabinda", plan: "Base", amount: "200.000 AOA", status: "vencido", dueDate: "2025-03-20", lastPayment: "2025-01-20" },
@@ -192,9 +192,9 @@ export default function BillingPage() {
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="base" className="text-xs">Base — 200.000 AOA</SelectItem>
-                    <SelectItem value="profissional" className="text-xs">Profissional — 450.000 AOA</SelectItem>
-                    <SelectItem value="empresarial" className="text-xs">Empresarial — 750.000 AOA</SelectItem>
+                    <SelectItem value="base" className="text-xs">Base - 200.000 AOA</SelectItem>
+                    <SelectItem value="profissional" className="text-xs">Profissional - 450.000 AOA</SelectItem>
+                    <SelectItem value="empresarial" className="text-xs">Empresarial - 750.000 AOA</SelectItem>
                   </SelectContent>
                 </Select>
               </div>

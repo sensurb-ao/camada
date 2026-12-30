@@ -210,7 +210,7 @@ export default function MapaContentores() {
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <Trash2 className={`h-4 w-4 ${selected ? nivelColor(selected.nivel) : ""}`} />
-              {selected?.id} — {selected?.zona}
+              {selected?.id} - {selected?.zona}
             </DialogTitle>
             <DialogDescription>Detalhes do contentor em tempo real.</DialogDescription>
           </DialogHeader>
@@ -239,7 +239,7 @@ export default function MapaContentores() {
               {selected.nivel >= 85 && (
                 <div className="rounded-md border border-destructive/30 bg-destructive/5 p-3 flex items-center gap-2">
                   <AlertTriangle className="h-4 w-4 text-destructive shrink-0" />
-                  <p className="text-xs text-destructive">Contentor em nível crítico — recolha prioritária recomendada.</p>
+                  <p className="text-xs text-destructive">Contentor em nível crítico - recolha prioritária recomendada.</p>
                 </div>
               )}
             </div>

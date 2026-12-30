@@ -8,8 +8,8 @@ interface Alert {
 }
 
 const alerts: Alert[] = [
-  { id: "1", type: "critical", message: "C-008 em Sambizanga atingiu 95% — recolha urgente", time: "1 min" },
-  { id: "2", type: "critical", message: "C-003 em Maianga atingiu 92% — recolha urgente", time: "3 min" },
+  { id: "1", type: "critical", message: "C-008 em Sambizanga atingiu 95% - recolha urgente", time: "1 min" },
+  { id: "2", type: "critical", message: "C-003 em Maianga atingiu 92% - recolha urgente", time: "3 min" },
   { id: "3", type: "prediction", message: "C-014 em Cazenga previsto cheio em 45 minutos", time: "5 min" },
   { id: "4", type: "offline", message: "Sensor C-006 em Rangel offline há 3 horas", time: "12 min" },
   { id: "5", type: "surge", message: "Sambizanga com aumento anormal de resíduos (+34%)", time: "25 min" },

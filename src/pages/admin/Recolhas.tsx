@@ -9,11 +9,11 @@ const recolhas = [
   { id: "REC-001", zona: "Ingombota", rota: "Rota 1", equipa: "Delta", hora: "06:15", status: "concluída", volume: "3.2 ton" },
   { id: "REC-002", zona: "Ingombota", rota: "Rota 1", equipa: "Delta", hora: "06:32", status: "concluída", volume: "2.8 ton" },
   { id: "REC-003", zona: "Maianga", rota: "Rota 3", equipa: "Alpha", hora: "06:45", status: "concluída", volume: "4.1 ton" },
-  { id: "REC-004", zona: "Maianga", rota: "Rota 3", equipa: "Alpha", hora: "07:10", status: "em andamento", volume: "—" },
-  { id: "REC-005", zona: "Rangel", rota: "Rota 7", equipa: "Bravo", hora: "07:20", status: "em andamento", volume: "—" },
-  { id: "REC-006", zona: "Sambizanga", rota: "Rota 5", equipa: "Echo", hora: "07:35", status: "pendente", volume: "—" },
-  { id: "REC-007", zona: "Cazenga", rota: "Rota 9", equipa: "Echo", hora: "08:00", status: "não realizada", volume: "—" },
-  { id: "REC-008", zona: "Viana", rota: "Rota 12", equipa: "Charlie", hora: "08:15", status: "pendente", volume: "—" },
+  { id: "REC-004", zona: "Maianga", rota: "Rota 3", equipa: "Alpha", hora: "07:10", status: "em andamento", volume: "-" },
+  { id: "REC-005", zona: "Rangel", rota: "Rota 7", equipa: "Bravo", hora: "07:20", status: "em andamento", volume: "-" },
+  { id: "REC-006", zona: "Sambizanga", rota: "Rota 5", equipa: "Echo", hora: "07:35", status: "pendente", volume: "-" },
+  { id: "REC-007", zona: "Cazenga", rota: "Rota 9", equipa: "Echo", hora: "08:00", status: "não realizada", volume: "-" },
+  { id: "REC-008", zona: "Viana", rota: "Rota 12", equipa: "Charlie", hora: "08:15", status: "pendente", volume: "-" },
 ];
 
 const statusStyle: Record<string, { color: string; icon: React.ElementType }> = {

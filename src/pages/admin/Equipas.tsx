@@ -70,7 +70,7 @@ export default function EquipasPage() {
       leader: form.leader,
       members: [],
       routes: 0,
-      avgTime: "—",
+      avgTime: "-",
       efficiency: 0,
       delays: 0,
       trend: "stable",
@@ -248,7 +248,7 @@ export default function EquipasPage() {
       <Dialog open={showAddMember} onOpenChange={setShowAddMember}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Adicionar Membro — {selected?.name}</DialogTitle>
+            <DialogTitle>Adicionar Membro - {selected?.name}</DialogTitle>
             <DialogDescription>Selecione um colaborador da empresa para adicionar à equipa.</DialogDescription>
           </DialogHeader>
           {selected && (
@@ -261,7 +261,7 @@ export default function EquipasPage() {
                     {getAvailableMembers(selected)
                       .filter(c => !selected.members.some(m => m.id === c.id))
                       .map(c => (
-                        <SelectItem key={c.id} value={c.id}>{c.nome} — {c.cargo}</SelectItem>
+                        <SelectItem key={c.id} value={c.id}>{c.nome} - {c.cargo}</SelectItem>
                       ))}
                   </SelectContent>
                 </Select>
@@ -298,7 +298,7 @@ export default function EquipasPage() {
       {/* Edit dialog */}
       <Dialog open={showEdit} onOpenChange={setShowEdit}>
         <DialogContent>
-          <DialogHeader><DialogTitle>Editar — {selected?.name}</DialogTitle><DialogDescription>Atualize os dados da equipa.</DialogDescription></DialogHeader>
+          <DialogHeader><DialogTitle>Editar - {selected?.name}</DialogTitle><DialogDescription>Atualize os dados da equipa.</DialogDescription></DialogHeader>
           <div className="grid gap-4 py-2">
             <div className="grid gap-2"><Label>Nome</Label><Input value={form.name} onChange={e => setForm(p => ({ ...p, name: e.target.value }))} /></div>
             <div className="grid gap-2"><Label>Líder</Label><Input value={form.leader} onChange={e => setForm(p => ({ ...p, leader: e.target.value }))} /></div>

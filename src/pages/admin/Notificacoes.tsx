@@ -29,9 +29,9 @@ interface SystemNotification {
 }
 
 const allNotifications: SystemNotification[] = [
-  { id: "1", type: "critical", title: "Sensor S-005 Crítico", message: "Nível de enchimento atingiu 95% — Contentor na zona Rangel necessita de recolha urgente.", time: "14:32", date: "06/04/2026", read: false, category: "sensor" },
-  { id: "2", type: "warning", title: "Bateria Baixa — S-004", message: "Sensor S-004 com apenas 18% de bateria na zona Maianga. Substituição recomendada.", time: "14:15", date: "06/04/2026", read: false, category: "sensor" },
-  { id: "3", type: "critical", title: "Sensor Offline — S-006", message: "S-006 sem comunicação há 3 horas na zona Rangel. Verificar conexão.", time: "13:50", date: "06/04/2026", read: false, category: "sensor" },
+  { id: "1", type: "critical", title: "Sensor S-005 Crítico", message: "Nível de enchimento atingiu 95% - Contentor na zona Rangel necessita de recolha urgente.", time: "14:32", date: "06/04/2026", read: false, category: "sensor" },
+  { id: "2", type: "warning", title: "Bateria Baixa - S-004", message: "Sensor S-004 com apenas 18% de bateria na zona Maianga. Substituição recomendada.", time: "14:15", date: "06/04/2026", read: false, category: "sensor" },
+  { id: "3", type: "critical", title: "Sensor Offline - S-006", message: "S-006 sem comunicação há 3 horas na zona Rangel. Verificar conexão.", time: "13:50", date: "06/04/2026", read: false, category: "sensor" },
   { id: "4", type: "info", title: "Rota R-001 Concluída", message: "Rota 1 concluída pela Equipa Delta com 16/16 paragens realizadas.", time: "12:45", date: "06/04/2026", read: true, category: "rota" },
   { id: "5", type: "warning", title: "Camião CM-07 Atrasado", message: "CM-07 com 20 minutos de atraso na Rota 12. Possível congestionamento.", time: "11:30", date: "06/04/2026", read: true, category: "frota" },
   { id: "6", type: "success", title: "Incidente INC-004 Resolvido", message: "Acesso desbloqueado no Kinaxixi. Equipa Bravo resolveu a ocorrência.", time: "10:20", date: "06/04/2026", read: true, category: "incidente" },

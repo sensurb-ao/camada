@@ -72,7 +72,7 @@ const App = () => (
               <Route path="cobranca" element={<BillingPage />} />
             </Route>
 
-            {/* Admin (Tenant / Empresa) — all under /dashboard/* */}
+            {/* Admin (Tenant / Empresa) - all under /dashboard/* */}
             <Route path="/dashboard" element={<AdminLayout />}>
               <Route index element={<AdminDashboard />} />
               <Route path="colaboradores" element={<AdminColaboradores />} />
@@ -90,7 +90,7 @@ const App = () => (
               <Route path="notificacoes" element={<AdminNotificacoes />} />
             </Route>
 
-            {/* Employee — all under /monitoramento/* */}
+            {/* Employee - all under /monitoramento/* */}
             <Route path="/monitoramento" element={<EmployeeLayout />}>
               <Route index element={<EmployeeDashboard />} />
               <Route path="mapa" element={<EmployeeMapaContentores />} />

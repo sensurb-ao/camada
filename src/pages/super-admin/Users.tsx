@@ -94,7 +94,7 @@ export default function UsersPage() {
       tenantName: tenant?.name ?? "",
       status: "activo",
       createdAt: new Date().toISOString().split("T")[0],
-      lastLogin: "—",
+      lastLogin: "-",
     };
     setUsers((prev) => [user, ...prev]);
     setNewUser({ name: "", email: "", role: "operador_campo", tenantId: "" });

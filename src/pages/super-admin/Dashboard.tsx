@@ -67,10 +67,10 @@ const statusConfig: Record<string, { label: string; className: string }> = {
 
 const platformActivity = [
   { action: "Novo tenant registado", target: "CleanCity Benguela", time: "2h atrás", icon: Building2 },
-  { action: "Utilizador criado", target: "João Silva — LuandaLimpa", time: "4h atrás", icon: Users },
+  { action: "Utilizador criado", target: "João Silva - LuandaLimpa", time: "4h atrás", icon: Users },
   { action: "Tenant suspenso", target: "VerdeAngola, SA", time: "1d atrás", icon: AlertTriangle },
   { action: "Plano atualizado", target: "EcoRecolha Angola → Profissional", time: "2d atrás", icon: TrendingUp },
-  { action: "Sensor provisionado", target: "Lote #45 — WasteControl", time: "3d atrás", icon: Signal },
+  { action: "Sensor provisionado", target: "Lote #45 - WasteControl", time: "3d atrás", icon: Signal },
 ];
 
 export default function SuperAdminDashboard() {

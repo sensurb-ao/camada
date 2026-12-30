@@ -17,11 +17,11 @@ interface Report {
 
 const initialReports: Report[] = [
   { name: "Relatório Diário de Recolhas", type: "Operacional", date: "05/04/2026", size: "2.4 MB", status: "disponível" },
-  { name: "Performance das Equipas — Semanal", type: "Performance", date: "31/03/2026", size: "1.8 MB", status: "disponível" },
-  { name: "Análise de Incidentes — Março", type: "Incidentes", date: "01/03/2026", size: "3.1 MB", status: "disponível" },
-  { name: "Volume por Zona — Fevereiro", type: "Analítico", date: "28/02/2026", size: "4.2 MB", status: "disponível" },
-  { name: "Eficiência de Rotas — Semanal", type: "Operacional", date: "07/03/2026", size: "1.5 MB", status: "disponível" },
-  { name: "Manutenção da Frota — Mensal", type: "Frota", date: "01/03/2026", size: "2.7 MB", status: "disponível" },
+  { name: "Performance das Equipas - Semanal", type: "Performance", date: "31/03/2026", size: "1.8 MB", status: "disponível" },
+  { name: "Análise de Incidentes - Março", type: "Incidentes", date: "01/03/2026", size: "3.1 MB", status: "disponível" },
+  { name: "Volume por Zona - Fevereiro", type: "Analítico", date: "28/02/2026", size: "4.2 MB", status: "disponível" },
+  { name: "Eficiência de Rotas - Semanal", type: "Operacional", date: "07/03/2026", size: "1.5 MB", status: "disponível" },
+  { name: "Manutenção da Frota - Mensal", type: "Frota", date: "01/03/2026", size: "2.7 MB", status: "disponível" },
 ];
 
 const typeColor: Record<string, string> = {

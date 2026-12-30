@@ -21,11 +21,11 @@ interface Camiao {
 const initialTrucks: Camiao[] = [
   { id: "CM-01", plate: "LD-42-AB", status: "operation", route: "Rota 3", team: "Alpha", load: 65, fuel: 72, km: 12450 },
   { id: "CM-02", plate: "LD-18-CD", status: "operation", route: "Rota 1", team: "Delta", load: 80, fuel: 55, km: 23100 },
-  { id: "CM-03", plate: "LD-55-EF", status: "stopped", route: "—", team: "—", load: 0, fuel: 90, km: 18700 },
+  { id: "CM-03", plate: "LD-55-EF", status: "stopped", route: "-", team: "-", load: 0, fuel: 90, km: 18700 },
   { id: "CM-04", plate: "LD-33-GH", status: "operation", route: "Rota 7", team: "Bravo", load: 45, fuel: 68, km: 9800 },
   { id: "CM-07", plate: "LD-71-IJ", status: "delayed", route: "Rota 12", team: "Charlie", load: 55, fuel: 40, km: 31200 },
   { id: "CM-09", plate: "LD-29-KL", status: "operation", route: "Rota 5", team: "Echo", load: 30, fuel: 82, km: 7600 },
-  { id: "CM-11", plate: "LD-66-MN", status: "maintenance", route: "—", team: "—", load: 0, fuel: 15, km: 42300 },
+  { id: "CM-11", plate: "LD-66-MN", status: "maintenance", route: "-", team: "-", load: 0, fuel: 15, km: 42300 },
 ];
 
 const statusConfig: Record<string, { label: string; color: string; icon: React.ElementType }> = {
@@ -51,8 +51,8 @@ export default function CamioesPage() {
       id: `CM-${String(nextNum).padStart(2, "0")}`,
       plate: form.plate,
       status: form.status,
-      route: form.route || "—",
-      team: form.team || "—",
+      route: form.route || "-",
+      team: form.team || "-",
       load: 0,
       fuel: parseInt(form.fuel) || 100,
       km: parseInt(form.km) || 0,
@@ -186,7 +186,7 @@ export default function CamioesPage() {
       {/* Detail */}
       <Dialog open={showDetail} onOpenChange={setShowDetail}>
         <DialogContent>
-          <DialogHeader><DialogTitle>Detalhes — {selected?.id}</DialogTitle><DialogDescription>Informações do veículo.</DialogDescription></DialogHeader>
+          <DialogHeader><DialogTitle>Detalhes - {selected?.id}</DialogTitle><DialogDescription>Informações do veículo.</DialogDescription></DialogHeader>
           {selected && (
             <div className="space-y-3 text-sm">
               {[
@@ -211,7 +211,7 @@ export default function CamioesPage() {
       {/* Edit */}
       <Dialog open={showEdit} onOpenChange={setShowEdit}>
         <DialogContent>
-          <DialogHeader><DialogTitle>Editar — {selected?.id}</DialogTitle><DialogDescription>Atualize os dados do camião.</DialogDescription></DialogHeader>
+          <DialogHeader><DialogTitle>Editar - {selected?.id}</DialogTitle><DialogDescription>Atualize os dados do camião.</DialogDescription></DialogHeader>
           <div className="grid gap-4 py-2">
             <div className="grid gap-2"><Label>Matrícula</Label><Input value={form.plate} onChange={e => setForm(p => ({ ...p, plate: e.target.value }))} /></div>
             <div className="grid gap-2">

@@ -8,15 +8,15 @@ const recolhasHistorico = [
   { id: "REC-142", zona: "Ingombota", rota: "Rota 1", data: "04/04/2026", hora: "06:15", status: "concluída", volume: "3.2 ton", contentor: "S-001" },
   { id: "REC-141", zona: "Ingombota", rota: "Rota 1", data: "04/04/2026", hora: "06:32", status: "concluída", volume: "2.8 ton", contentor: "S-002" },
   { id: "REC-140", zona: "Maianga", rota: "Rota 3", data: "04/04/2026", hora: "06:45", status: "concluída", volume: "4.1 ton", contentor: "S-003" },
-  { id: "REC-139", zona: "Maianga", rota: "Rota 3", data: "04/04/2026", hora: "07:10", status: "não realizada", volume: "—", contentor: "S-004" },
+  { id: "REC-139", zona: "Maianga", rota: "Rota 3", data: "04/04/2026", hora: "07:10", status: "não realizada", volume: "-", contentor: "S-004" },
   { id: "REC-138", zona: "Rangel", rota: "Rota 7", data: "03/04/2026", hora: "07:20", status: "concluída", volume: "3.5 ton", contentor: "S-005" },
   { id: "REC-137", zona: "Sambizanga", rota: "Rota 5", data: "03/04/2026", hora: "07:35", status: "concluída", volume: "2.9 ton", contentor: "S-007" },
-  { id: "REC-136", zona: "Cazenga", rota: "Rota 9", data: "03/04/2026", hora: "08:00", status: "não realizada", volume: "—", contentor: "S-009" },
+  { id: "REC-136", zona: "Cazenga", rota: "Rota 9", data: "03/04/2026", hora: "08:00", status: "não realizada", volume: "-", contentor: "S-009" },
   { id: "REC-135", zona: "Ingombota", rota: "Rota 2", data: "03/04/2026", hora: "14:10", status: "concluída", volume: "3.8 ton", contentor: "S-001" },
   { id: "REC-134", zona: "Maianga", rota: "Rota 8", data: "02/04/2026", hora: "14:30", status: "concluída", volume: "2.6 ton", contentor: "S-011" },
   { id: "REC-133", zona: "Rangel", rota: "Rota 7", data: "02/04/2026", hora: "06:30", status: "concluída", volume: "4.4 ton", contentor: "S-005" },
   { id: "REC-132", zona: "Sambizanga", rota: "Rota 5", data: "02/04/2026", hora: "07:00", status: "concluída", volume: "3.1 ton", contentor: "S-008" },
-  { id: "REC-131", zona: "Cazenga", rota: "Rota 9", data: "01/04/2026", hora: "08:15", status: "não realizada", volume: "—", contentor: "S-010" },
+  { id: "REC-131", zona: "Cazenga", rota: "Rota 9", data: "01/04/2026", hora: "08:15", status: "não realizada", volume: "-", contentor: "S-010" },
 ];
 
 const statusStyle: Record<string, { color: string; icon: React.ElementType; badge: "default" | "secondary" | "destructive" }> = {

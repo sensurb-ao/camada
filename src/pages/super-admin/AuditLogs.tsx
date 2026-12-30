@@ -13,14 +13,14 @@ import type { AuditLog } from "@/types/auth";
 
 const mockLogs: AuditLog[] = [
   { id: "log-001", action: "Tenant criado", actor: "Super Admin", target: "CleanCity Benguela", timestamp: "2025-03-30 14:22", details: "Plano Base atribuído" },
-  { id: "log-002", action: "Utilizador registado", actor: "Super Admin", target: "João Silva — LuandaLimpa", timestamp: "2025-03-30 10:15", details: "Perfil: Operador de Campo" },
+  { id: "log-002", action: "Utilizador registado", actor: "Super Admin", target: "João Silva - LuandaLimpa", timestamp: "2025-03-30 10:15", details: "Perfil: Operador de Campo" },
   { id: "log-003", action: "Tenant suspenso", actor: "Super Admin", target: "VerdeAngola, SA", timestamp: "2025-03-29 16:45", details: "Motivo: Pagamento em atraso" },
   { id: "log-004", action: "Plano atualizado", actor: "Super Admin", target: "EcoRecolha Angola", timestamp: "2025-03-28 09:30", details: "Base → Profissional" },
-  { id: "log-005", action: "Utilizador desactivado", actor: "Super Admin", target: "Pedro Neto — EcoRecolha", timestamp: "2025-03-27 11:00", details: "Acesso removido por inactividade" },
+  { id: "log-005", action: "Utilizador desactivado", actor: "Super Admin", target: "Pedro Neto - EcoRecolha", timestamp: "2025-03-27 11:00", details: "Acesso removido por inactividade" },
   { id: "log-006", action: "Sensores provisionados", actor: "Super Admin", target: "WasteControl Lobito", timestamp: "2025-03-26 15:20", details: "Lote de 25 sensores adicionado" },
-  { id: "log-007", action: "Login falhado", actor: "admin@verdeangola.ao", target: "VerdeAngola, SA", timestamp: "2025-03-25 08:10", details: "Tentativa 3/5 — conta activa" },
+  { id: "log-007", action: "Login falhado", actor: "admin@verdeangola.ao", target: "VerdeAngola, SA", timestamp: "2025-03-25 08:10", details: "Tentativa 3/5 - conta activa" },
   { id: "log-008", action: "Tenant reactivado", actor: "Super Admin", target: "Limpa Huambo", timestamp: "2025-03-24 14:00", details: "Pagamento confirmado" },
-  { id: "log-009", action: "Utilizador registado", actor: "Super Admin", target: "Miguel Costa — WasteControl", timestamp: "2025-03-23 10:45", details: "Perfil: Visualizador" },
+  { id: "log-009", action: "Utilizador registado", actor: "Super Admin", target: "Miguel Costa - WasteControl", timestamp: "2025-03-23 10:45", details: "Perfil: Visualizador" },
   { id: "log-010", action: "Configuração alterada", actor: "Super Admin", target: "Plataforma", timestamp: "2025-03-22 16:30", details: "Timeout de sessão: 8h → 12h" },
 ];
 

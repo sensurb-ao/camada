@@ -23,7 +23,7 @@ const escalaSemanal = [
   { dia: "Quinta", data: "03/04", turno: "Manhã", equipa: "Alpha", zona: "Sambizanga", status: "concluído" },
   { dia: "Sexta", data: "04/04", turno: "Manhã", equipa: "Alpha", zona: "Ingombota / Maianga", status: "em curso" },
   { dia: "Sábado", data: "05/04", turno: "Manhã", equipa: "Alpha", zona: "Cazenga", status: "agendado" },
-  { dia: "Domingo", data: "06/04", turno: "—", equipa: "—", zona: "—", status: "folga" },
+  { dia: "Domingo", data: "06/04", turno: "-", equipa: "-", zona: "-", status: "folga" },
 ];
 
 const membrosEquipa = [
@@ -55,7 +55,7 @@ export default function TurnosEscalas() {
         <CardHeader className="pb-3">
           <CardTitle className="text-sm font-semibold flex items-center gap-2">
             <CalendarClock className="h-4 w-4 text-info" />
-            Turno Actual — {turnoActual.periodo}
+            Turno Actual - {turnoActual.periodo}
             <Badge variant="default" className="ml-auto text-[10px]">Em Curso</Badge>
           </CardTitle>
         </CardHeader>
@@ -65,7 +65,7 @@ export default function TurnosEscalas() {
               <Clock className="h-3.5 w-3.5 text-muted-foreground" />
               <div>
                 <p className="text-[10px] text-muted-foreground">Horário</p>
-                <p className="text-xs font-medium text-foreground">{turnoActual.inicio} — {turnoActual.fim}</p>
+                <p className="text-xs font-medium text-foreground">{turnoActual.inicio} - {turnoActual.fim}</p>
               </div>
             </div>
             <div className="flex items-center gap-2">

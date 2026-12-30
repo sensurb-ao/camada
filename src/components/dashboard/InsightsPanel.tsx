@@ -11,7 +11,7 @@ const insights = [
     icon: AlertTriangle,
     color: "text-destructive",
     bg: "bg-destructive/10",
-    text: "Rota 12 apresenta atrasos recorrentes — 4 ocorrências nos últimos 5 dias.",
+    text: "Rota 12 apresenta atrasos recorrentes - 4 ocorrências nos últimos 5 dias.",
   },
   {
     icon: BarChart3,

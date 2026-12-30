@@ -276,7 +276,7 @@ export default function ColaboradoresPage() {
                         <Badge variant={scfg.variant} className="text-[10px]">{scfg.label}</Badge>
                       </td>
                       <td className="px-4 py-2.5 text-muted-foreground hidden md:table-cell">{c.criadoEm}</td>
-                      <td className="px-4 py-2.5 text-muted-foreground hidden lg:table-cell">{c.ultimoAcesso ?? "—"}</td>
+                      <td className="px-4 py-2.5 text-muted-foreground hidden lg:table-cell">{c.ultimoAcesso ?? "-"}</td>
                       <td className="px-4 py-2.5 text-right">
                         <DropdownMenu>
                           <DropdownMenuTrigger asChild>

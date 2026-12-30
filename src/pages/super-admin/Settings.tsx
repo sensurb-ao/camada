@@ -56,13 +56,13 @@ import {
 // ─── Mock Data ────────────────────────────────────────────────────
 const mockCredentials = [
   { id: "c1", name: "Ana Rodrigues", email: "ana@luandalimpa.ao", role: "Admin", status: "activo", created: "2025-03-01", lastLogin: "2025-03-30" },
-  { id: "c2", name: "Carlos Mendes", email: "carlos@ecorecolha.ao", role: "Gestor", status: "pendente", created: "2025-03-28", lastLogin: "—" },
-  { id: "c3", name: "Maria Silva", email: "maria@cleancity.ao", role: "Super Admin", status: "expirado", created: "2025-02-15", lastLogin: "—" },
+  { id: "c2", name: "Carlos Mendes", email: "carlos@ecorecolha.ao", role: "Gestor", status: "pendente", created: "2025-03-28", lastLogin: "-" },
+  { id: "c3", name: "Maria Silva", email: "maria@cleancity.ao", role: "Super Admin", status: "expirado", created: "2025-02-15", lastLogin: "-" },
 ];
 
 const mockIntegrations = [
   { name: "ERP Primavera", status: "connected", lastSync: "Há 2h", icon: Zap },
-  { name: "SAP Business One", status: "disconnected", lastSync: "—", icon: Plug },
+  { name: "SAP Business One", status: "disconnected", lastSync: "-", icon: Plug },
   { name: "Gateway de Pagamento", status: "connected", lastSync: "Há 30min", icon: Link2 },
   { name: "Google Maps API", status: "connected", lastSync: "Activo", icon: Globe },
 ];
@@ -96,7 +96,7 @@ export default function SuperAdminSettings() {
   const [entityProfile, setEntityProfile] = useState({
     name: "Sensurb Angola, SA",
     nif: "5417892301",
-    address: "Rua da Missão, 123 — Luanda",
+    address: "Rua da Missão, 123 - Luanda",
     phone: "+244 923 456 789",
     email: "info@sensurb.ao",
     description: "Plataforma líder de gestão inteligente de resíduos sólidos em Angola.",
@@ -162,7 +162,7 @@ export default function SuperAdminSettings() {
                       <Button variant="outline" size="sm" className="text-xs h-8">
                         <Upload className="h-3 w-3 mr-1" /> Carregar Logo
                       </Button>
-                      <p className="text-[10px] text-muted-foreground">PNG, SVG — máx 2MB</p>
+                      <p className="text-[10px] text-muted-foreground">PNG, SVG - máx 2MB</p>
                     </div>
                   </div>
                 </div>
@@ -351,7 +351,7 @@ export default function SuperAdminSettings() {
                   <div className="flex items-center justify-between p-3 rounded-lg bg-muted/30 border border-border/50">
                     <div>
                       <Label className="text-xs">Forçar alteração no primeiro login</Label>
-                      <p className="text-[10px] text-muted-foreground">Recomendado — regra A-08</p>
+                      <p className="text-[10px] text-muted-foreground">Recomendado - regra A-08</p>
                     </div>
                     <Switch defaultChecked />
                   </div>
@@ -453,7 +453,7 @@ export default function SuperAdminSettings() {
                 <div className="flex items-center justify-between">
                   <div>
                     <Label className="text-xs">Bloqueio após 5 tentativas</Label>
-                    <p className="text-[10px] text-muted-foreground">30 minutos — regra A-09</p>
+                    <p className="text-[10px] text-muted-foreground">30 minutos - regra A-09</p>
                   </div>
                   <Switch defaultChecked />
                 </div>
@@ -499,12 +499,12 @@ export default function SuperAdminSettings() {
                 <div className="flex items-center justify-between">
                   <div>
                     <Label className="text-xs">Retenção pós-cancelamento</Label>
-                    <p className="text-[10px] text-muted-foreground">90 dias — regra T-04</p>
+                    <p className="text-[10px] text-muted-foreground">90 dias - regra T-04</p>
                   </div>
                   <Switch defaultChecked />
                 </div>
                 <div className="space-y-2">
-                  <Label className="text-xs">Regras de negócio — limites de transação</Label>
+                  <Label className="text-xs">Regras de negócio - limites de transação</Label>
                   <Input type="number" defaultValue={500000} className="h-9 text-xs" />
                   <p className="text-[10px] text-muted-foreground">Limite máximo por operação (AOA)</p>
                 </div>

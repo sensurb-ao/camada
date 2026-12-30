@@ -6,8 +6,8 @@ const trucks = [
   { id: "CM-04", status: "operation", route: "Rota 7", team: "Bravo", load: 45, remaining: "1h 05m" },
   { id: "CM-07", status: "delayed", route: "Rota 12", team: "Charlie", load: 55, remaining: "Atrasado" },
   { id: "CM-09", status: "operation", route: "Rota 5", team: "Echo", load: 30, remaining: "1h 22m" },
-  { id: "CM-11", status: "maintenance", route: "—", team: "—", load: 0, remaining: "—" },
-  { id: "CM-03", status: "stopped", route: "—", team: "Alpha", load: 0, remaining: "—" },
+  { id: "CM-11", status: "maintenance", route: "-", team: "-", load: 0, remaining: "-" },
+  { id: "CM-03", status: "stopped", route: "-", team: "Alpha", load: 0, remaining: "-" },
 ];
 
 const statusConfig: Record<string, { label: string; color: string; icon: React.ElementType }> = {

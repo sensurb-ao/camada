@@ -27,7 +27,7 @@ export function OperationalMap() {
   return (
     <div className="border border-border rounded-md bg-card overflow-hidden">
       <div className="flex items-center justify-between px-4 py-3 border-b border-border">
-        <h3 className="text-sm font-semibold text-foreground">Mapa Operacional — Luanda</h3>
+        <h3 className="text-sm font-semibold text-foreground">Mapa Operacional - Luanda</h3>
         <div className="flex items-center gap-4 text-[11px] text-muted-foreground">
           <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-success" /> Activo</span>
           <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-warning" /> Atrasado</span>
@@ -71,7 +71,7 @@ export function OperationalMap() {
               key={t.id}
               className="absolute group cursor-pointer"
               style={{ left: `${t.x}%`, top: `${t.y}%`, transform: "translate(-50%, -50%)" }}
-              title={`${t.id} — ${t.route}`}
+              title={`${t.id} - ${t.route}`}
             >
               <div className={`p-1 rounded ${statusColor[t.status]} shadow-sm`}>
                 {t.status === "incident" ? (

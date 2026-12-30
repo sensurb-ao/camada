@@ -16,10 +16,10 @@ interface SANotification {
 }
 
 const initialNotifications: SANotification[] = [
-  { id: "1", type: "critical", title: "Pagamento Vencido", message: "VerdeAngola, SA — pagamento vencido há 22 dias", time: "2 min", read: false },
+  { id: "1", type: "critical", title: "Pagamento Vencido", message: "VerdeAngola, SA - pagamento vencido há 22 dias", time: "2 min", read: false },
   { id: "2", type: "warning", title: "Novo Tenant Pendente", message: "CleanCity Benguela aguarda activação", time: "15 min", read: false },
   { id: "3", type: "info", title: "Plano Atualizado", message: "EcoRecolha Angola migrou para Profissional", time: "1h", read: false },
-  { id: "4", type: "success", title: "Pagamento Recebido", message: "LuandaLimpa — 750.000 AOA confirmado", time: "2h", read: true },
+  { id: "4", type: "success", title: "Pagamento Recebido", message: "LuandaLimpa - 750.000 AOA confirmado", time: "2h", read: true },
   { id: "5", type: "warning", title: "Limite de Sensores", message: "Limpa Huambo a 90% do limite do plano Base", time: "3h", read: true },
 ];
 
@@ -42,7 +42,7 @@ export function SuperAdminHeader() {
   const markRead = (id: string) => setNotifications(prev => prev.map(n => n.id === id ? { ...n, read: true } : n));
 
   return (
-    <header className="sticky top-0 z-30 h-14 border-b border-border bg-card/95 backdrop-blur-sm flex items-center justify-between px-4 gap-4 shrink-0">
+    <header className="sticky top-0 z-30 h-14 border-b border-border/70 bg-card/85 backdrop-blur-md flex items-center justify-between px-4 sm:px-5 gap-4 shrink-0">
       <div className="flex items-center gap-3 min-w-0">
         <SidebarTrigger className="text-muted-foreground hover:text-foreground shrink-0" />
         <div className="h-4 w-px bg-border hidden sm:block" />
@@ -59,7 +59,7 @@ export function SuperAdminHeader() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Pesquisar entidades, utilizadores, configurações..."
-            className="h-9 w-full rounded-lg border border-input bg-background pl-9 pr-12 text-xs placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring"
+            className="h-9 w-full rounded-xl border border-transparent bg-muted/70 pl-9 pr-12 text-xs placeholder:text-muted-foreground/80 transition-colors focus:bg-card focus:border-ring/40 focus:outline-none focus:ring-2 focus:ring-ring/20"
           />
           <kbd className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none hidden lg:inline-flex h-5 select-none items-center gap-0.5 rounded border border-border bg-muted px-1.5 text-[10px] font-medium text-muted-foreground">
             <Command className="h-2.5 w-2.5" /> K

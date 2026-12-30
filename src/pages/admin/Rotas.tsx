@@ -19,13 +19,13 @@ interface Rota {
 
 const initialRotas: Rota[] = [
   { id: "Rota 1", zona: "Ingombota", equipa: "Delta", status: "concluída", inicio: "06:00", fim: "07:45", pontos: 24 },
-  { id: "Rota 3", zona: "Maianga", equipa: "Alpha", status: "em andamento", inicio: "06:30", fim: "—", pontos: 18 },
-  { id: "Rota 5", zona: "Sambizanga", equipa: "Echo", status: "em andamento", inicio: "07:00", fim: "—", pontos: 22 },
-  { id: "Rota 7", zona: "Rangel", equipa: "Bravo", status: "em andamento", inicio: "06:15", fim: "—", pontos: 20 },
-  { id: "Rota 9", zona: "Cazenga", equipa: "Echo", status: "atrasada", inicio: "07:30", fim: "—", pontos: 16 },
-  { id: "Rota 12", zona: "Viana", equipa: "Charlie", status: "atrasada", inicio: "08:00", fim: "—", pontos: 14 },
-  { id: "Rota 2", zona: "Ingombota", equipa: "Alpha", status: "pendente", inicio: "14:00", fim: "—", pontos: 20 },
-  { id: "Rota 8", zona: "Maianga", equipa: "Bravo", status: "pendente", inicio: "14:30", fim: "—", pontos: 18 },
+  { id: "Rota 3", zona: "Maianga", equipa: "Alpha", status: "em andamento", inicio: "06:30", fim: "-", pontos: 18 },
+  { id: "Rota 5", zona: "Sambizanga", equipa: "Echo", status: "em andamento", inicio: "07:00", fim: "-", pontos: 22 },
+  { id: "Rota 7", zona: "Rangel", equipa: "Bravo", status: "em andamento", inicio: "06:15", fim: "-", pontos: 20 },
+  { id: "Rota 9", zona: "Cazenga", equipa: "Echo", status: "atrasada", inicio: "07:30", fim: "-", pontos: 16 },
+  { id: "Rota 12", zona: "Viana", equipa: "Charlie", status: "atrasada", inicio: "08:00", fim: "-", pontos: 14 },
+  { id: "Rota 2", zona: "Ingombota", equipa: "Alpha", status: "pendente", inicio: "14:00", fim: "-", pontos: 20 },
+  { id: "Rota 8", zona: "Maianga", equipa: "Bravo", status: "pendente", inicio: "14:30", fim: "-", pontos: 18 },
 ];
 
 const statusStyle: Record<string, { color: string; icon: React.ElementType }> = {
@@ -59,7 +59,7 @@ export default function RotasPage() {
       equipa: form.equipa,
       status: "pendente",
       inicio: form.inicio,
-      fim: "—",
+      fim: "-",
       pontos: parseInt(form.pontos) || 10,
     };
     setRotas(prev => [...prev, nova]);
@@ -199,7 +199,7 @@ export default function RotasPage() {
       <Dialog open={showDetail} onOpenChange={setShowDetail}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Detalhes — {selected?.id}</DialogTitle>
+            <DialogTitle>Detalhes - {selected?.id}</DialogTitle>
             <DialogDescription>Informações completas da rota.</DialogDescription>
           </DialogHeader>
           {selected && (
@@ -226,7 +226,7 @@ export default function RotasPage() {
       <Dialog open={showEdit} onOpenChange={setShowEdit}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Editar — {selected?.id}</DialogTitle>
+            <DialogTitle>Editar - {selected?.id}</DialogTitle>
             <DialogDescription>Atualize os dados da rota.</DialogDescription>
           </DialogHeader>
           <div className="grid gap-4 py-2">

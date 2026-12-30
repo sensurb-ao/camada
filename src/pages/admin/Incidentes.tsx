@@ -60,7 +60,7 @@ export default function IncidentesPage() {
       type: form.type,
       icon: AlertTriangle,
       location: form.location,
-      team: form.team || "—",
+      team: form.team || "-",
       priority: form.priority,
       time: new Date().toLocaleTimeString("pt-AO", { hour: "2-digit", minute: "2-digit" }),
       status: "aberto",
@@ -188,7 +188,7 @@ export default function IncidentesPage() {
                 { l: "Prioridade", v: selected.priority },
                 { l: "Estado", v: selected.status },
                 { l: "Hora", v: selected.time },
-                { l: "Descrição", v: selected.description || "—" },
+                { l: "Descrição", v: selected.description || "-" },
               ].map(i => (
                 <div key={i.l} className="flex justify-between border-b border-border pb-2">
                   <span className="text-muted-foreground">{i.l}</span>

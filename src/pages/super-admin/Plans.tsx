@@ -211,7 +211,7 @@ export default function PlansPage() {
       <Dialog open={!!editPlan} onOpenChange={() => setEditPlan(null)}>
         <DialogContent className="max-w-lg max-h-[85vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle className="text-sm">{isNew ? "Criar Novo Plano" : `Editar — ${editPlan?.name}`}</DialogTitle>
+            <DialogTitle className="text-sm">{isNew ? "Criar Novo Plano" : `Editar - ${editPlan?.name}`}</DialogTitle>
             <DialogDescription className="text-xs">Defina as directrizes e funcionalidades do plano</DialogDescription>
           </DialogHeader>
           {editPlan && (

@@ -20,7 +20,7 @@ const initialItems: ChecklistItem[] = [
   { id: "T-001", descricao: "Verificar contentores Zona Ingombota Norte", local: "Rua da Missão", prioridade: "alta", concluido: false, hora: "06:00" },
   { id: "T-002", descricao: "Confirmar recolha contentor CT-001", local: "Largo do Ambiente", prioridade: "alta", concluido: false, hora: "06:30" },
   { id: "T-003", descricao: "Inspecionar sensor S-003 (alerta de bateria)", local: "Av. Hoji ya Henda", prioridade: "media", concluido: false, hora: "07:00" },
-  { id: "T-004", descricao: "Monitorar rota R-003 — Maianga", local: "Maianga", prioridade: "media", concluido: true, hora: "07:30" },
+  { id: "T-004", descricao: "Monitorar rota R-003 - Maianga", local: "Maianga", prioridade: "media", concluido: true, hora: "07:30" },
   { id: "T-005", descricao: "Reportar estado dos contentores Sambizanga", local: "Sambizanga", prioridade: "baixa", concluido: true, hora: "08:00" },
   { id: "T-006", descricao: "Verificar ponto de recolha Cazenga", local: "Bairro Popular", prioridade: "alta", concluido: false, hora: "08:30" },
   { id: "T-007", descricao: "Confirmar manutenção camião CM-004", local: "Base Operacional", prioridade: "media", concluido: false, hora: "09:00" },
@@ -65,7 +65,7 @@ export default function ChecklistPage() {
     <div className="space-y-4">
       <div className="space-y-1">
         <h1 className="text-xl font-semibold tracking-tight text-foreground">Checklist Diária</h1>
-        <p className="text-sm text-muted-foreground">Tarefas do turno atual — marque à medida que conclui.</p>
+        <p className="text-sm text-muted-foreground">Tarefas do turno atual - marque à medida que conclui.</p>
       </div>
 
       {/* Progress overview */}
@@ -80,7 +80,7 @@ export default function ChecklistPage() {
           </div>
           <Progress value={progresso} className="h-2.5" />
           <div className="flex items-center gap-4 text-xs text-muted-foreground">
-            <span className="flex items-center gap-1"><Clock className="h-3 w-3" /> Turno: 06:00 — 14:00</span>
+            <span className="flex items-center gap-1"><Clock className="h-3 w-3" /> Turno: 06:00 - 14:00</span>
             {altasPendentes > 0 && (
               <span className="flex items-center gap-1 text-destructive">
                 <AlertTriangle className="h-3 w-3" /> {altasPendentes} prioritária{altasPendentes > 1 ? "s" : ""} pendente{altasPendentes > 1 ? "s" : ""}

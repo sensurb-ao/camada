@@ -13,12 +13,12 @@ interface Notification {
 }
 
 const initialNotifications: Notification[] = [
-  { id: "1", type: "critical", title: "Sensor S-005 Crítico", message: "Nível de enchimento atingiu 95% — Rangel", time: "2 min", read: false },
-  { id: "2", type: "warning", title: "Bateria Baixa", message: "Sensor S-004 com 18% de bateria — Maianga", time: "8 min", read: false },
-  { id: "3", type: "critical", title: "Sensor Offline", message: "S-006 sem comunicação há 3 horas — Rangel", time: "15 min", read: false },
+  { id: "1", type: "critical", title: "Sensor S-005 Crítico", message: "Nível de enchimento atingiu 95% - Rangel", time: "2 min", read: false },
+  { id: "2", type: "warning", title: "Bateria Baixa", message: "Sensor S-004 com 18% de bateria - Maianga", time: "8 min", read: false },
+  { id: "3", type: "critical", title: "Sensor Offline", message: "S-006 sem comunicação há 3 horas - Rangel", time: "15 min", read: false },
   { id: "4", type: "info", title: "Rota Concluída", message: "Rota 1 concluída pela Equipa Delta", time: "22 min", read: true },
   { id: "5", type: "warning", title: "Camião Atrasado", message: "CM-07 com 20 min de atraso na Rota 12", time: "35 min", read: true },
-  { id: "6", type: "success", title: "Incidente Resolvido", message: "INC-004 — Acesso desbloqueado no Kinaxixi", time: "1h", read: true },
+  { id: "6", type: "success", title: "Incidente Resolvido", message: "INC-004 - Acesso desbloqueado no Kinaxixi", time: "1h", read: true },
 ];
 
 const typeConfig: Record<string, { icon: React.ElementType; color: string; bg: string }> = {

@@ -54,7 +54,7 @@ export function SensorMap() {
     <>
       <div className="border border-border rounded-md bg-card overflow-hidden">
         <div className="flex items-center justify-between px-4 py-3 border-b border-border">
-          <h3 className="text-sm font-semibold text-foreground">Mapa de Sensores — Luanda</h3>
+          <h3 className="text-sm font-semibold text-foreground">Mapa de Sensores - Luanda</h3>
           <div className="flex items-center gap-4 text-[11px] text-muted-foreground">
             <span className="flex items-center gap-1">
               <span className="h-2 w-2 rounded-full bg-success" /> Online ({onlineCount})
@@ -105,7 +105,7 @@ export function SensorMap() {
                   className="absolute group cursor-pointer"
                   style={{ left: `${s.x}%`, top: `${s.y}%`, transform: "translate(-50%, -50%)" }}
                   onClick={() => setSelected(s)}
-                  title={`${s.id} — ${s.zone}`}
+                  title={`${s.id} - ${s.zone}`}
                 >
                   <div className="relative flex items-center justify-center">
                     {cfg.pulse && (

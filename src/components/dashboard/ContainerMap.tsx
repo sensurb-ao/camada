@@ -20,7 +20,7 @@ const containers: Container[] = [
   { id: "C-003", x: 52, y: 18, fill: 92, status: "critical", zone: "Maianga", lastUpdate: "1 min", lastCollection: "14h", prediction: "1h", history: [60, 72, 80, 88, 92] },
   { id: "C-004", x: 60, y: 25, fill: 78, status: "almost", zone: "Maianga", lastUpdate: "4 min", lastCollection: "10h", prediction: "5h", history: [45, 55, 62, 70, 78] },
   { id: "C-005", x: 68, y: 50, fill: 45, status: "normal", zone: "Rangel", lastUpdate: "1 min", lastCollection: "4h", prediction: "20h", history: [15, 22, 30, 38, 45] },
-  { id: "C-006", x: 75, y: 58, fill: 0, status: "offline", zone: "Rangel", lastUpdate: "3h", lastCollection: "—", prediction: "—", history: [44, 44, 44, 44, 44] },
+  { id: "C-006", x: 75, y: 58, fill: 0, status: "offline", zone: "Rangel", lastUpdate: "3h", lastCollection: "-", prediction: "-", history: [44, 44, 44, 44, 44] },
   { id: "C-007", x: 14, y: 65, fill: 88, status: "almost", zone: "Sambizanga", lastUpdate: "2 min", lastCollection: "12h", prediction: "3h", history: [50, 62, 72, 80, 88] },
   { id: "C-008", x: 22, y: 72, fill: 95, status: "critical", zone: "Sambizanga", lastUpdate: "1 min", lastCollection: "16h", prediction: "30min", history: [65, 75, 82, 90, 95] },
   { id: "C-009", x: 80, y: 28, fill: 42, status: "normal", zone: "Cazenga", lastUpdate: "5 min", lastCollection: "5h", prediction: "16h", history: [18, 24, 30, 36, 42] },
@@ -75,7 +75,7 @@ export function ContainerMap() {
   return (
     <div className="border border-border rounded-md bg-card overflow-hidden">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between px-3 sm:px-4 py-2.5 sm:py-3 border-b border-border gap-2">
-        <h3 className="text-sm font-semibold text-foreground">Mapa de Contentores — Luanda</h3>
+        <h3 className="text-sm font-semibold text-foreground">Mapa de Contentores - Luanda</h3>
         <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-[10px] sm:text-[11px] text-muted-foreground">
           {legend.map((l) => (
             <span key={l.label} className="flex items-center gap-1">
@@ -134,7 +134,7 @@ export function ContainerMap() {
         {selected && (
           <div className="absolute top-2 right-2 sm:top-3 sm:right-3 w-44 sm:w-56 bg-card border border-border rounded-md shadow-lg z-20 overflow-hidden max-h-[90%] overflow-y-auto">
             <div className="flex items-center justify-between px-2.5 sm:px-3 py-2 border-b border-border">
-              <span className="text-[11px] font-semibold text-foreground truncate">{selected.id} — {selected.zone}</span>
+              <span className="text-[11px] font-semibold text-foreground truncate">{selected.id} - {selected.zone}</span>
               <button onClick={() => setSelected(null)} className="text-muted-foreground hover:text-foreground shrink-0 ml-1">
                 <X className="h-3.5 w-3.5" />
               </button>

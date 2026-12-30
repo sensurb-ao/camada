@@ -75,7 +75,7 @@ const generatePassword = () => {
 const mockTenants: TenantFull[] = [
   { id: "t-001", name: "LuandaLimpa, Lda.", adminEmail: "admin@luandalimpa.ao", plan: "Empresarial", status: "activo", usersCount: 24, sensorsCount: 180, createdAt: "2024-01-15", generatedPassword: "Tmp$sEnsuRb#01", paymentStatus: "pago", lastPayment: "2026-03-28", nif: "5417892301", city: "Luanda" },
   { id: "t-002", name: "EcoRecolha Angola", adminEmail: "admin@ecorecolha.ao", plan: "Profissional", status: "activo", usersCount: 12, sensorsCount: 95, createdAt: "2024-03-20", generatedPassword: "Tmp$eCoR3c#02", paymentStatus: "pago", lastPayment: "2026-03-30", nif: "5423891042", city: "Luanda" },
-  { id: "t-003", name: "CleanCity Benguela", adminEmail: "info@cleancity.ao", plan: "Base", status: "pendente", usersCount: 0, sensorsCount: 0, createdAt: "2025-03-28", generatedPassword: "Tmp$cLnCty#03", paymentStatus: "pendente", lastPayment: "—", nif: "5430012893", city: "Benguela" },
+  { id: "t-003", name: "CleanCity Benguela", adminEmail: "info@cleancity.ao", plan: "Base", status: "pendente", usersCount: 0, sensorsCount: 0, createdAt: "2025-03-28", generatedPassword: "Tmp$cLnCty#03", paymentStatus: "pendente", lastPayment: "-", nif: "5430012893", city: "Benguela" },
   { id: "t-004", name: "VerdeAngola, SA", adminEmail: "admin@verdeangola.ao", plan: "Profissional", status: "suspenso", usersCount: 8, sensorsCount: 42, createdAt: "2024-06-10", generatedPassword: "Tmp$vRdAng#04", paymentStatus: "vencido", lastPayment: "2026-02-15", nif: "5415678234", city: "Huambo" },
   { id: "t-005", name: "WasteControl Lobito", adminEmail: "admin@wastecontrol.ao", plan: "Empresarial", status: "activo", usersCount: 18, sensorsCount: 156, createdAt: "2024-02-05", generatedPassword: "Tmp$wStCtl#05", paymentStatus: "pago", lastPayment: "2026-03-25", nif: "5428901345", city: "Lobito" },
   { id: "t-006", name: "Limpa Huambo", adminEmail: "admin@limpahuambo.ao", plan: "Base", status: "activo", usersCount: 6, sensorsCount: 28, createdAt: "2024-08-12", generatedPassword: "Tmp$lMpHmb#06", paymentStatus: "pendente", lastPayment: "2026-02-28", nif: "5431234567", city: "Huambo" },
@@ -128,7 +128,7 @@ export default function TenantsPage() {
       createdAt: new Date().toISOString().split("T")[0],
       generatedPassword: pwd,
       paymentStatus: "pendente",
-      lastPayment: "—",
+      lastPayment: "-",
       nif: newTenant.nif,
       city: newTenant.city,
     };
@@ -387,11 +387,11 @@ export default function TenantsPage() {
               <div className="grid grid-cols-2 gap-3 text-xs">
                 <div>
                   <p className="text-muted-foreground">NIF</p>
-                  <p className="font-medium text-foreground">{detailTenant.nif || "—"}</p>
+                  <p className="font-medium text-foreground">{detailTenant.nif || "-"}</p>
                 </div>
                 <div>
                   <p className="text-muted-foreground">Cidade</p>
-                  <p className="font-medium text-foreground">{detailTenant.city || "—"}</p>
+                  <p className="font-medium text-foreground">{detailTenant.city || "-"}</p>
                 </div>
                 <div>
                   <p className="text-muted-foreground">Plano</p>
