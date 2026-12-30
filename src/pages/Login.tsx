@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Recycle, Eye, EyeOff, LogIn } from "lucide-react";
+import { Eye, EyeOff, LogIn } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -53,8 +53,8 @@ const Login = () => {
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary/5 via-background to-success/5 p-4">
       <div className="w-full max-w-sm space-y-6">
         <div className="flex flex-col items-center gap-2">
-          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-success shadow-lg shadow-success/25">
-            <Recycle className="h-6 w-6 text-success-foreground" />
+          <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white p-1.5 shadow-lg shadow-primary/5 border border-border/50">
+            <img src="/logo.png" alt="Sensurb" className="h-full w-full object-contain" />
           </div>
           <h1 className="text-xl font-bold text-foreground tracking-tight">Sensurb</h1>
           <p className="text-xs text-muted-foreground">{roleLabel}</p>

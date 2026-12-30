@@ -155,8 +155,8 @@ export default function SuperAdminSettings() {
                 <div className="space-y-2">
                   <Label className="text-xs">Logótipo Principal</Label>
                   <div className="flex items-center gap-3">
-                    <div className="h-16 w-16 rounded-lg border-2 border-dashed border-border flex items-center justify-center bg-muted/30">
-                      <Upload className="h-5 w-5 text-muted-foreground" />
+                    <div className="h-16 w-16 rounded-lg border border-border flex items-center justify-center bg-white p-1.5">
+                      <img src="/logo.png" alt="Sensurb" className="h-full w-full object-contain" />
                     </div>
                     <div className="space-y-1">
                       <Button variant="outline" size="sm" className="text-xs h-8">
@@ -169,8 +169,8 @@ export default function SuperAdminSettings() {
                 <div className="space-y-2">
                   <Label className="text-xs">Favicon</Label>
                   <div className="flex items-center gap-3">
-                    <div className="h-10 w-10 rounded-md border-2 border-dashed border-border flex items-center justify-center bg-muted/30">
-                      <Upload className="h-3.5 w-3.5 text-muted-foreground" />
+                    <div className="h-10 w-10 rounded-md border border-border flex items-center justify-center bg-white p-1">
+                      <img src="/favicon.png" alt="Favicon Sensurb" className="h-full w-full object-contain" />
                     </div>
                     <Button variant="outline" size="sm" className="text-xs h-8">Carregar Favicon</Button>
                   </div>

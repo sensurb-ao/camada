@@ -8,7 +8,6 @@ import {
   AlertTriangle,
   FileBarChart,
   Settings,
-  Recycle,
   Signal,
   TrendingUp,
   CreditCard,
@@ -107,8 +106,8 @@ export function AppSidebar() {
     <Sidebar collapsible="icon">
       <SidebarHeader className="px-4 py-5 border-b border-sidebar-border">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-md bg-success">
-            <Recycle className="h-4.5 w-4.5 text-success-foreground" />
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-white p-0.5 shadow-sm">
+            <img src="/logo.png" alt="Sensurb" className="h-full w-full object-contain" />
           </div>
           {!collapsed && (
             <div>

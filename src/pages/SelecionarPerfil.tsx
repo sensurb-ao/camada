@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { Shield, Building2, Recycle, MonitorDot } from "lucide-react";
+import { Shield, Building2, MonitorDot } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { useAuth } from "@/contexts/AuthContext";
 import type { UserRole } from "@/types/auth";
@@ -32,8 +32,8 @@ const SelecionarPerfil = () => {
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary/5 via-background to-success/5 p-4">
       <div className="w-full max-w-md space-y-6">
         <div className="flex flex-col items-center gap-2">
-          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-success shadow-lg shadow-success/25">
-            <Recycle className="h-6 w-6 text-success-foreground" />
+          <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white p-1.5 shadow-lg shadow-primary/5 border border-border/50">
+            <img src="/logo.png" alt="Sensurb" className="h-full w-full object-contain" />
           </div>
           <h1 className="text-xl font-bold text-foreground tracking-tight">Sensurb</h1>
         </div>
